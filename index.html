@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amore Spa &amp; Clinic — Chăm da kỹ, thư giãn trọn vẹn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #faf6ee;
+      --beige: #f3ece1;
+      --champagne: #e5d7bf;
+      --card: #fdfbf6;
+      --espresso: #2b2118;
+      --espresso-hover: #3f3124;
+      --taupe: #66584b;
+      --gold: #9b7a3e;
+      --gold-soft: #cbb282;
+      --border: #e3d9c8;
+      --blush-bg: #f2d8d5;
+      --blush-text: #8f3b3b;
+      --rose-bar: #b54949;
+      --rose-track: #ebe2d3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--ivory);
+      color: var(--espresso);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    /* Promo Ribbon */
+    .promo-ribbon {
+      background: var(--espresso); color: #efe3cb;
+      text-align: center; font-size: 12.5px; padding: 8px 16px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 246, 238, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 74px; gap: 16px;
+    }
+    .brand { text-decoration: none; line-height: 1.05; }
+    .brand-main {
+      display: block; font-size: 27px; font-weight: 600; letter-spacing: 2.5px;
+      color: var(--gold);
+    }
+    .brand-sub {
+      display: block; font-size: 10px; font-weight: 600; letter-spacing: 2.6px;
+      color: var(--taupe); margin-top: 2px;
+    }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--taupe); font-size: 13.5px; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--espresso); }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 9999px; font-size: 13.5px; font-weight: 500;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      font-family: inherit; transition: all 0.2s ease;
+    }
+    .btn-dark { background: var(--espresso); color: var(--ivory); }
+    .btn-dark:hover { background: var(--espresso-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--card); color: var(--espresso); border-color: var(--gold-soft); }
+    .btn-outline:hover { background: var(--beige); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    /* Hero Editorial Full-Bleed Photo */
+    .hero {
+      position: relative;
+      min-height: 570px;
+      display: flex; align-items: center;
+      padding: 68px 0;
+      background-color: #4b3a2b;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(95deg, rgba(43, 33, 24, 0.52) 0%, rgba(43, 33, 24, 0.20) 58%, rgba(43, 33, 24, 0.28) 100%);
+    }
+    .hero::after {
+      content: attr(data-watermark);
+      position: absolute; top: 24px; right: 40px; z-index: 1;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(54px, 8.5vw, 118px); font-weight: 600; letter-spacing: 8px;
+      color: rgba(250, 246, 238, 0.16); pointer-events: none;
+    }
+    .hero-card {
+      position: relative; z-index: 2;
+      max-width: 540px;
+      background: rgba(253, 251, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 34px 30px;
+      box-shadow: 0 24px 64px rgba(43, 33, 24, 0.24);
+    }
+    .hero-card h1 {
+      font-size: clamp(34px, 4.4vw, 48px); line-height: 1.12; font-weight: 600;
+      color: var(--espresso); margin-bottom: 14px;
+    }
+    .hero-card p { font-size: 14.5px; color: var(--taupe); margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .hero-stats strong {
+      display: block; font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px; font-weight: 700; color: var(--gold); line-height: 1.1;
+    }
+    .hero-stats span { font-size: 12px; color: var(--taupe); }
+
+    /* AI Selfie Skin Scanner Section */
+    .scan-wrap {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 34px; align-items: start;
+    }
+    .scan-stage {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; text-align: center;
+    }
+    .scan-viewport {
+      position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 410px;
+      border-radius: 14px; overflow: hidden; background: #261d15;
+      border: 1px solid var(--gold-soft); margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .scan-viewport video, .scan-viewport img {
+      width: 100%; height: 100%; object-fit: cover; display: none;
+    }
+    .scan-viewport video { transform: scaleX(-1); }
+    .scan-placeholder {
+      padding: 24px; color: rgba(250, 246, 238, 0.82); font-size: 13.5px;
+    }
+    .scan-placeholder .oval-guide {
+      width: 150px; height: 195px; margin: 0 auto 14px;
+      border: 1.5px dashed rgba(203, 178, 130, 0.75); border-radius: 50%;
+      display: grid; place-items: center; color: var(--gold-soft); font-size: 32px;
+    }
+    .face-overlay-oval {
+      display: none; position: absolute; inset: 0; pointer-events: none;
+      align-items: center; justify-content: center;
+    }
+    .face-overlay-oval span {
+      width: 58%; height: 70%; border: 2px dashed rgba(235, 206, 146, 0.85);
+      border-radius: 50%; box-shadow: 0 0 0 999px rgba(25, 18, 12, 0.35);
+    }
+    .scan-laser {
+      display: none; position: absolute; left: 0; right: 0; height: 3px; top: 0;
+      background: linear-gradient(90deg, transparent, #f6dca0, #fff, #f6dca0, transparent);
+      box-shadow: 0 0 18px 4px rgba(229, 194, 118, 0.7);
+      animation: laserSweep 1.3s ease-in-out infinite alternate;
+    }
+    @keyframes laserSweep { from { top: 8%; } to { top: 90%; } }
+    .scan-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    .scan-result-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px 26px;
+    }
+    .score-header {
+      display: flex; align-items: center; gap: 18px; padding-bottom: 18px;
+      border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .score-ring {
+      width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
+      background: var(--beige); border: 2.5px solid var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .score-ring strong {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1; color: var(--gold);
+    }
+    .score-ring small { font-size: 10px; color: var(--taupe); text-transform: uppercase; letter-spacing: 0.8px; }
+    .metric-list { display: grid; gap: 13px; margin-bottom: 20px; }
+    .metric-row .m-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+    .metric-row .m-top strong { color: var(--gold); }
+    .metric-bar { height: 6px; border-radius: 999px; background: var(--rose-track); overflow: hidden; }
+    .metric-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #c89f54); border-radius: 999px; transition: width 0.6s ease; }
+    .scan-advice {
+      background: var(--ivory); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; font-size: 13.5px; color: var(--espresso); margin-bottom: 18px;
+    }
+    .scan-disclaimer { font-size: 11.8px; color: var(--taupe); font-style: italic; margin-top: 12px; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .bg-beige { background: var(--beige); }
+    .bg-champagne { background: var(--champagne); }
+    .sec-title {
+      font-size: clamp(30px, 3.6vw, 42px); font-weight: 600; line-height: 1.15;
+      color: var(--espresso); margin-bottom: 10px;
+    }
+    .sec-sub { font-size: 14.5px; color: var(--taupe); max-width: 640px; margin-bottom: 36px; }
+
+    /* 2x2 Services Grid */
+    .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .srv-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 28px 24px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .srv-card:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(43, 33, 24, 0.06); }
+    .srv-icon { width: 32px; height: 32px; color: var(--gold); margin-bottom: 14px; }
+    .srv-card h3 { font-size: 25px; font-weight: 600; color: var(--espresso); margin-bottom: 6px; line-height: 1.2; }
+    .srv-card p { font-size: 13.8px; color: var(--taupe); }
+
+    /* Combo Cards */
+    .combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .combo-card {
+      background: var(--card); border: 1px solid rgba(155, 122, 62, 0.32);
+      border-radius: 16px; padding: 30px 26px; display: flex; flex-direction: column;
+      box-shadow: 0 14px 36px rgba(43, 33, 24, 0.06);
+    }
+    .combo-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .combo-top h3 { font-size: 30px; font-weight: 600; line-height: 1.1; }
+    .combo-top .sub { font-size: 13px; color: var(--taupe); margin-top: 4px; }
+    .blush-pill {
+      background: var(--blush-bg); color: var(--blush-text);
+      font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 9999px; white-space: nowrap;
+    }
+    .combo-price-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+    .combo-price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 38px; font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .combo-old { font-size: 14.5px; color: var(--taupe); text-decoration: line-through; }
+    .combo-per { font-size: 12.5px; color: var(--taupe); margin-bottom: 20px; }
+    .breakdown {
+      list-style: none; border-top: 1px solid var(--border); padding-top: 14px;
+      display: grid; gap: 10px; margin-bottom: 24px; flex: 1;
+    }
+    .breakdown li {
+      display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px;
+      padding-bottom: 8px; border-bottom: 1px dashed rgba(227, 217, 200, 0.8);
+    }
+    .breakdown li:last-child { border-bottom: none; }
+    .breakdown li span:first-child { color: var(--espresso); }
+    .breakdown li span:last-child { color: var(--taupe); font-weight: 500; white-space: nowrap; }
+
+    /* Space Showcase Banner + Tabbed Price Table */
+    .space-banner {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      margin-bottom: 28px; position: relative; height: 220px;
+      background-color: #4b3a2b; background-size: cover; background-position: center;
+      display: flex; align-items: flex-end;
+    }
+    .space-banner::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(43, 33, 24, 0.72), rgba(43, 33, 24, 0.08));
+    }
+    .space-banner-inner {
+      position: relative; z-index: 2; padding: 22px 26px; color: var(--ivory);
+      display: flex; justify-content: space-between; align-items: flex-end; width: 100%; gap: 16px; flex-wrap: wrap;
+    }
+    .space-banner-inner strong { font-size: 26px; font-weight: 600; letter-spacing: 2px; color: #f0dfb9; }
+    .space-banner-inner span { font-size: 13px; color: rgba(250, 246, 238, 0.88); }
+
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px 20px; border-radius: 9999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--taupe); font-family: inherit;
+      font-size: 13.5px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); }
+
+    .table-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px 26px; overflow-x: auto;
+    }
+    .table-caption {
+      font-size: 13px; color: var(--taupe); font-style: italic;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--taupe); padding: 10px 8px; border-bottom: 1px solid var(--border);
+    }
+    th:nth-child(2), th:nth-child(3), td:nth-child(2), td:nth-child(3) { text-align: right; }
+    td { padding: 13px 8px; border-bottom: 1px solid rgba(227, 217, 200, 0.65); font-size: 14px; }
+    tr:last-child td { border-bottom: none; }
+    .zone-name { font-weight: 500; color: var(--espresso); }
+    .bar-track {
+      margin-top: 6px; height: 5px; width: 100%; max-width: 190px;
+      background: var(--rose-track); border-radius: 999px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: var(--rose-bar); border-radius: 999px; }
+    .list-price { color: var(--taupe); text-decoration: line-through; font-size: 13.5px; }
+    .spa-price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px; font-weight: 700; color: var(--gold); white-space: nowrap;
+    }
+
+    /* Trust & Reviews */
+    .trust-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 40px; align-items: center; }
+    .trust-photo {
+      min-height: 330px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background-color: #7d6448; background-size: cover; background-position: center;
+      position: relative; display: flex; align-items: flex-end;
+    }
+    .trust-photo::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(43, 33, 24, 0.65), transparent 55%);
+    }
+    .trust-photo-cap {
+      position: relative; z-index: 2; padding: 22px 24px; color: var(--ivory);
+    }
+    .trust-photo-cap small { text-transform: uppercase; letter-spacing: 2px; font-size: 11px; color: #eddab4; }
+    .trust-photo-cap strong { display: block; font-size: 26px; font-weight: 600; line-height: 1.2; margin-top: 4px; }
+    .trust-bullets { list-style: none; display: grid; gap: 12px; margin: 18px 0 26px; }
+    .trust-bullets li { padding-left: 20px; position: relative; font-size: 14.5px; color: var(--taupe); }
+    .trust-bullets li::before {
+      content: "•"; position: absolute; left: 0; color: var(--gold); font-size: 18px; line-height: 1.3;
+    }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; }
+    .review-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .review-card p { font-size: 13.6px; color: var(--espresso); font-style: italic; margin-bottom: 14px; }
+    .review-card strong { display: block; font-size: 13.5px; color: var(--espresso); }
+    .review-card span { font-size: 12px; color: var(--gold); }
+
+    /* Booking & Contact */
+    .booking-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; align-items: start; }
+    .contact-list { border-top: 1px solid var(--border); }
+    .contact-row { padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .contact-row small {
+      display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--taupe); margin-bottom: 4px;
+    }
+    .contact-row strong { font-size: 15px; font-weight: 500; color: var(--espresso); }
+    .contact-row a { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--gold); }
+
+    .form-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13px; font-weight: 500; color: var(--espresso); margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--ivory);
+      font-family: inherit; font-size: 13.8px; color: var(--espresso); outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); background: #fff; }
+    .composed-box {
+      display: none; margin-top: 16px; padding: 16px; border-radius: 12px;
+      background: var(--beige); border: 1px solid var(--gold-soft); font-size: 13.5px;
+    }
+    .composed-box pre {
+      white-space: pre-wrap; font-family: inherit; color: var(--espresso);
+      background: #fff; padding: 12px; border-radius: 8px; margin: 10px 0 12px;
+      border: 1px solid var(--border); font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--espresso); color: rgba(250, 246, 238, 0.85);
+      padding: 40px 0 36px;
+    }
+    .foot-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; padding-bottom: 22px; border-bottom: 1px solid rgba(250, 246, 238, 0.14);
+    }
+    .foot-bottom {
+      margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: rgba(250, 246, 238, 0.55);
+    }
+    .foot-bottom a { color: #d9be88; text-decoration: none; }
+
+    /* Luxury AI Spa Concierge Widget */
+    .ai-fab {
+      position: fixed; right: 22px; bottom: 24px; z-index: 65;
+      background: var(--espresso); color: var(--ivory);
+      border: 1px solid var(--gold-soft); border-radius: 9999px;
+      padding: 12px 20px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+      box-shadow: 0 16px 38px rgba(43, 33, 24, 0.32);
+      display: inline-flex; align-items: center; gap: 9px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 20px 44px rgba(43, 33, 24, 0.38); }
+    .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22); }
+
+    .ai-panel {
+      display: none; flex-direction: column;
+      position: fixed; right: 22px; bottom: 82px; z-index: 75;
+      width: 396px; max-width: calc(100vw - 24px); height: 540px; max-height: calc(100vh - 115px);
+      background: var(--card); border: 1px solid var(--gold-soft); border-radius: 20px;
+      box-shadow: 0 28px 70px rgba(43, 33, 24, 0.32); overflow: hidden;
+      animation: panelUp 0.22s ease;
+    }
+    @keyframes panelUp { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .ai-panel.open { display: flex; }
+
+    .ai-head {
+      background: linear-gradient(135deg, #2b2118, #3d2e21); color: var(--ivory);
+      padding: 15px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(203, 178, 130, 0.28);
+    }
+    .ai-head-left { display: flex; align-items: center; gap: 11px; }
+    .ai-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: var(--espresso); font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700; font-size: 16px; display: grid; place-items: center;
+      border: 1.5px solid rgba(250, 246, 238, 0.45);
+    }
+    .ai-head strong { display: block; font-size: 14px; font-weight: 600; }
+    .ai-head span { font-size: 11px; color: #e2caa0; display: flex; align-items: center; gap: 5px; }
+    .ai-head-actions { display: flex; align-items: center; gap: 8px; }
+    .ai-reset, .ai-close {
+      background: rgba(250, 246, 238, 0.1); border: none; color: var(--ivory);
+      width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px;
+      display: grid; place-items: center; transition: background 0.18s;
+    }
+    .ai-reset:hover, .ai-close:hover { background: rgba(250, 246, 238, 0.22); }
+
+    .ai-messages {
+      flex: 1; overflow-y: auto; padding: 16px; background: var(--ivory);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .amsg {
+      max-width: 86%; padding: 11px 14px; border-radius: 15px; font-size: 13.3px; line-height: 1.55;
+      word-wrap: break-word;
+    }
+    .amsg.bot {
+      align-self: flex-start; background: #fff; border: 1px solid var(--border);
+      color: var(--espresso); border-bottom-left-radius: 4px;
+      box-shadow: 0 3px 10px rgba(43, 33, 24, 0.04);
+    }
+    .amsg.user {
+      align-self: flex-end; background: var(--espresso); color: var(--ivory);
+      border-bottom-right-radius: 4px;
+    }
+    .amsg-time {
+      display: block; font-size: 10px; opacity: 0.55; margin-top: 4px; text-align: right;
+    }
+    .typing-dots { display: inline-flex; gap: 4px; padding: 4px 2px; align-items: center; }
+    .typing-dots i {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+      animation: blinkDot 1.2s infinite ease-in-out;
+    }
+    .typing-dots i:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots i:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blinkDot { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); } 40% { opacity: 1; transform: scale(1.1); } }
+
+    .ai-chips {
+      padding: 8px 14px; background: var(--beige); border-top: 1px solid var(--border);
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .ai-chips::-webkit-scrollbar { display: none; }
+    .ai-chip {
+      font-size: 11.5px; padding: 6px 11px; border-radius: 9999px; white-space: nowrap;
+      background: var(--card); border: 1px solid var(--gold-soft); color: var(--espresso);
+      cursor: pointer; font-family: inherit; transition: all 0.18s;
+    }
+    .ai-chip:hover { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); }
+
+    .ai-input-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 13px; background: var(--card); border-top: 1px solid var(--border);
+    }
+    .ai-input-bar input {
+      flex: 1; padding: 10px 14px; border-radius: 9999px;
+      border: 1px solid var(--border); background: var(--ivory);
+      font-family: inherit; font-size: 13.3px; color: var(--espresso); outline: none;
+    }
+    .ai-input-bar input:focus { border-color: var(--gold); background: #fff; }
+    .ai-send {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: var(--espresso); color: var(--ivory); cursor: pointer;
+      display: grid; place-items: center; font-size: 15px; flex-shrink: 0;
+      transition: background 0.18s;
+    }
+    .ai-upload-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--ivory); color: var(--espresso); cursor: pointer;
+      display: grid; place-items: center; font-size: 15px; flex-shrink: 0;
+      transition: all 0.18s;
+    }
+    .ai-upload-btn:hover { border-color: var(--gold); background: var(--beige); }
+    .amsg img.chat-thumb {
+      display: block; max-width: 190px; border-radius: 10px; margin-bottom: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* Mobile Sticky Bottom Bar (Huge closing feature for Spa Owners) */
+    .mobile-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(253, 251, 246, 0.97); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      grid-template-columns: 1fr 1fr 1.2fr; gap: 8px;
+    }
+    .mobile-bar a {
+      text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 600;
+      padding: 10px 8px; border-radius: 9999px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .srv-grid, .combo-grid, .trust-grid, .reviews-grid, .booking-grid, .form-row-2, .scan-wrap { grid-template-columns: 1fr; }
+      .hero-card { padding: 28px 22px; }
+      body { padding-bottom: 66px; }
+      .mobile-bar { display: grid; }
+      .ai-fab { bottom: 76px; right: 14px; }
+      .ai-panel { bottom: 130px; right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="promo-ribbon" id="promoRibbon"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-main serif" id="brandMain"></span>
+        <span class="brand-sub" id="brandSub"></span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#soi-da-ai">Soi da AI</a>
+          <a href="#dich-vu">Dịch vụ</a>
+          <a href="#combo">Combo</a>
+          <a href="#bang-gia">Bảng giá</a>
+          <a href="#dat-lich">Liên hệ</a>
+        </nav>
+        <a href="#dat-lich" class="btn btn-dark" style="padding: 10px 22px;">Đặt lịch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PHỄU #1 NGAY ĐẦU TRANG: SOI DA AI MIỄN PHÍ BẰNG ẢNH SELFIE -->
+  <section id="soi-da-ai" style="padding: 44px 0 64px; background: radial-gradient(circle at 86% 12%, rgba(229, 215, 191, 0.55), transparent 46%), var(--ivory);">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:28px;">
+        <div style="max-width:680px;">
+          <div style="display:inline-flex; align-items:center; gap:8px; padding:5px 13px; border-radius:9999px; background:var(--blush-bg); color:var(--blush-text); font-size:11.5px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:12px;">
+            ✦ Phễu Soi Da AI Miễn Phí • Chỉ Mất 15 Giây
+          </div>
+          <h1 class="serif" style="font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; font-weight: 600; color: var(--espresso); margin-bottom: 10px;">
+            Chụp 1 tấm Selfie — Nhận ngay kết quả soi da &amp; phác đồ riêng cho bạn
+          </h1>
+          <p style="font-size:14.8px; color:var(--taupe);">
+            Không cần tải app. Chụp nhanh dưới ánh sáng tự nhiên (hoặc tải ảnh mặt mộc có sẵn) để phân tích 4 chỉ số làn da trước khi đặt lịch tại Spa.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#combo" class="btn btn-outline">Xem bảng giá Combo</a>
+          <a href="#dat-lich" class="btn btn-dark">Đặt lịch qua Zalo</a>
+        </div>
+      </div>
+
+      <div class="scan-wrap">
+        <div class="scan-stage">
+          <div class="scan-viewport" id="scanViewport">
+            <div class="scan-placeholder" id="scanPlaceholder">
+              <div class="oval-guide">✦</div>
+              <p>Đặt khuôn mặt ngay ngắn, đủ sáng.<br/>Ảnh được xử lý riêng tư ngay trên thiết bị của bạn.</p>
+            </div>
+            <video id="scanVideo" autoplay playsinline muted></video>
+            <img id="scanPreview" alt="Ảnh Selfie soi da" />
+            <div class="face-overlay-oval" id="faceOval"><span></span></div>
+            <div class="scan-laser" id="scanLaser"></div>
+          </div>
+          <canvas id="scanCanvas" style="display:none;"></canvas>
+          <input id="selfieFileInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="handleSelfieUpload(event)" />
+
+          <div class="scan-controls">
+            <button type="button" class="btn btn-dark" id="btnStartCam" onclick="startSelfieCamera()">📷 Mở Camera Selfie</button>
+            <button type="button" class="btn btn-gold" id="btnSnap" style="display:none;" onclick="captureSelfieFrame()">✦ Chụp &amp; Soi Da Ngay</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('selfieFileInput').click()">Tải ảnh Selfie có sẵn</button>
+          </div>
+        </div>
+
+        <div class="scan-result-card" id="scanResultCard">
+          <div id="scanIdleState">
+            <h3 class="serif" style="font-size:28px; margin-bottom:10px;">4 chỉ số làn da bạn nhận được sau 15 giây:</h3>
+            <ul class="trust-bullets" style="margin-bottom:22px;">
+              <li><strong>Độ đều màu &amp; Sắc tố:</strong> Phát hiện sớm vùng da xỉn màu, nám mảng hoặc thâm nhẹ.</li>
+              <li><strong>Độ ẩm &amp; Độ căng bóng:</strong> Đánh giá độ bắt sáng và tình trạng thiếu nước bề mặt.</li>
+              <li><strong>Độ dịu nhẹ / Nhạy cảm:</strong> Kiểm tra dấu hiệu ửng đỏ, nền da mỏng yếu cần phục hồi.</li>
+              <li><strong>Gợi ý phác đồ cá nhân hóa:</strong> Đề xuất đúng 1 liệu trình tối ưu nhất tại Spa, không dư thừa.</li>
+            </ul>
+            <p style="font-size:13.5px; color:var(--taupe); background:var(--beige); padding:13px 15px; border-radius:12px;">
+              💡 <strong>Mẹo chụp chuẩn:</strong> Hướng mặt về phía nguồn sáng tự nhiên, bỏ kính và hạn chế dùng filter làm mịn để kết quả chính xác nhất.
+            </p>
+          </div>
+
+          <div id="scanLoadingState" style="display:none; text-align:center; padding:44px 10px;">
+            <p class="serif" style="font-size:26px; color:var(--gold); margin-bottom:8px;">Đang quét &amp; phân tích làn da...</p>
+            <p style="font-size:13.5px; color:var(--taupe);">Đo sắc tố bề mặt, độ phản xạ ẩm và độ dịu nhẹ nền da</p>
+          </div>
+
+          <div id="scanDoneState" style="display:none;">
+            <div class="score-header">
+              <div class="score-ring">
+                <strong id="skinTotalScore">--</strong>
+                <small>/ 100 điểm</small>
+              </div>
+              <div>
+                <h3 class="serif" style="font-size:26px; line-height:1.15;" id="skinHeadline">Kết quả soi da AI</h3>
+                <p style="font-size:13px; color:var(--taupe); margin-top:4px;" id="skinSummaryTag"></p>
+              </div>
+            </div>
+            <div class="metric-list" id="skinMetricList"></div>
+            <div class="scan-advice" id="skinAdviceBox"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="#dat-lich" class="btn btn-dark" onclick="sendScanToBooking()">Đặt lịch soi máy miễn phí với kết quả này →</a>
+              <button type="button" class="btn btn-outline" onclick="resetScanner()">Chụp lại ảnh khác</button>
+            </div>
+            <p class="scan-disclaimer">Kết quả phân tích nhanh từ ảnh chụp mang tính tham khảo ban đầu — mời chị ghé spa soi da chuyên sâu bằng máy hoàn toàn miễn phí để kỹ thuật viên tư vấn chính xác theo cơ địa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHÔNG GIAN & ĐỊNH VỊ SPA -->
+  <section class="hero" id="heroBg">
+    <div class="container">
+      <div class="hero-card">
+        <h2 class="serif" style="font-size: clamp(32px, 4vw, 44px); line-height:1.12; margin-bottom:14px;" id="heroTitle"></h2>
+        <p id="heroSub"></p>
+        <div class="hero-actions">
+          <a href="#soi-da-ai" class="btn btn-dark">✦ Soi da AI miễn phí ngay</a>
+          <a href="#combo" class="btn btn-outline">Xem bảng giá</a>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dich-vu" class="bg-beige">
+    <div class="container">
+      <h2 class="sec-title serif" id="srvTitle"></h2>
+      <p class="sec-sub" id="srvSub"></p>
+      <div class="srv-grid" id="srvGrid"></div>
+    </div>
+  </section>
+
+  <section id="combo" class="bg-champagne">
+    <div class="container">
+      <h2 class="sec-title serif">Combo trẻ hóa, cấp ẩm, thải độc</h2>
+      <p class="sec-sub" id="comboSub"></p>
+      <div class="combo-grid" id="comboGrid"></div>
+    </div>
+  </section>
+
+  <section id="bang-gia">
+    <div class="container">
+      <h2 class="sec-title serif">Bảng giá dịch vụ lẻ minh bạch</h2>
+      <p class="sec-sub">Chọn nhóm dịch vụ bên dưới để xem chi tiết giá niêm yết và mức ưu đãi tại spa.</p>
+
+      <div class="space-banner" id="spaceBanner">
+        <div class="space-banner-inner">
+          <div>
+            <strong class="serif" id="spaceBannerTitle"></strong>
+            <div style="margin-top:2px;"><span id="spaceBannerSub"></span></div>
+          </div>
+          <a href="#dat-lich" class="btn btn-gold" style="padding:9px 18px; font-size:12.5px;">Giữ suất ưu đãi</a>
+        </div>
+      </div>
+
+      <div class="tabs-bar" id="priceTabsBar"></div>
+      <div class="table-card">
+        <div class="table-caption" id="priceTableCap"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Dịch vụ / Vùng</th>
+              <th>Niêm yết</th>
+              <th>Giá tại spa</th>
+            </tr>
+          </thead>
+          <tbody id="priceTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="cam-ket" class="bg-beige">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-photo" id="trustPhoto">
+          <div class="trust-photo-cap">
+            <small id="trustBrandTag"></small>
+            <strong class="serif">Mở sản phẩm mới ngay trước mặt khách</strong>
+          </div>
+        </div>
+        <div>
+          <h2 class="sec-title serif" id="trustTitle"></h2>
+          <ul class="trust-bullets" id="trustBullets"></ul>
+          <a href="#dat-lich" class="btn btn-dark" id="trustCta"></a>
+        </div>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <section id="dat-lich">
+    <div class="container">
+      <h2 class="sec-title serif">Đặt lịch</h2>
+      <p class="sec-sub">Điền vài dòng ngắn gọn, trang sẽ soạn sẵn tin nhắn chuẩn để bạn gửi qua Zalo cho spa giữ chỗ.</p>
+      <div class="booking-grid">
+        <div class="contact-list">
+          <div class="contact-row">
+            <small>Địa chỉ</small>
+            <strong id="cAddress"></strong><br />
+            <a id="cMaps" target="_blank">Mở Google Maps chỉ đường →</a>
+          </div>
+          <div class="contact-row">
+            <small>Zalo / Hotline</small>
+            <strong id="cHotline"></strong>
+          </div>
+          <div class="contact-row">
+            <small>Giờ mở cửa</small>
+            <strong id="cHours"></strong>
+          </div>
+        </div>
+
+        <form class="form-card" onsubmit="composeZaloMessage(event)">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fName">Họ tên</label>
+              <input id="fName" required placeholder="Nguyễn Thị Lan" />
+            </div>
+            <div class="field">
+              <label for="fPhone">Số điện thoại</label>
+              <input id="fPhone" required type="tel" placeholder="09xx xxx xxx" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fService">Dịch vụ</label>
+              <select id="fService"></select>
+            </div>
+            <div class="field">
+              <label for="fDate">Ngày muốn đến</label>
+              <input id="fDate" type="date" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fNote">Ghi chú</label>
+            <textarea id="fNote" rows="3" placeholder="Ví dụ: da dầu/nám nhẹ, muốn đến sau 18h"></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark" style="width: 100%;">Soạn tin nhắn đặt lịch</button>
+
+          <div class="composed-box" id="composedBox">
+            <strong>Tin nhắn đã soạn sẵn &amp; lưu vào sổ lịch Spa:</strong>
+            <pre id="composedText"></pre>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" onclick="copyComposed()" id="copyBtn" style="padding:9px 16px;">Sao chép tin nhắn</button>
+              <a id="openZaloNow" class="btn btn-dark" target="_blank" style="padding:9px 18px;">Mở Zalo gửi ngay →</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-top">
+        <div>
+          <span class="brand-main serif" id="footMain" style="font-size:22px;"></span>
+          <span class="brand-sub" id="footSub" style="color:rgba(250,246,238,0.65);"></span>
+        </div>
+        <div id="footRight" style="font-size:13.5px;"></div>
+      </div>
+      <div class="foot-bottom">
+        <span id="footNote"></span>
+        <a href="./admin.html">⚙ Quản trị Web Spa (Admin)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div class="mobile-bar">
+    <a id="mobCall" style="background:var(--beige); color:var(--espresso);">📞 Gọi ngay</a>
+    <a id="mobZalo" target="_blank" style="background:var(--champagne); color:var(--espresso);">💬 Zalo</a>
+    <a href="#dat-lich" style="background:var(--espresso); color:var(--ivory);">📅 Đặt lịch</a>
+  </div>
+
+  <!-- Luxury AI Spa Concierge Widget -->
+  <button class="ai-fab" onclick="toggleAiPanel()">
+    <span class="ai-dot"></span> Chuyên viên AI tư vấn 24/7
+  </button>
+  <div class="ai-panel" id="aiPanel">
+    <div class="ai-head">
+      <div class="ai-head-left">
+        <div class="ai-avatar" id="aiAvatar">A</div>
+        <div>
+          <strong id="aiHeadTitle">Chuyên viên AI — Tư vấn 24/7</strong>
+          <span><i style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;"></i> Đang trực • Trả lời tức thì</span>
+        </div>
+      </div>
+      <div class="ai-head-actions">
+        <button class="ai-reset" title="Bắt đầu cuộc trò chuyện mới" onclick="resetAiChat()">↺</button>
+        <button class="ai-close" title="Đóng" onclick="toggleAiPanel()">×</button>
+      </div>
+    </div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-chips">
+      <button class="ai-chip" onclick="sendQuickText('Da chị bị nám nhẹ và hơi khô, nên làm liệu trình nào?')">Da nám &amp; khô</button>
+      <button class="ai-chip" onclick="sendQuickText('Cho chị xem giá Combo 10 và 30 buổi nhé')">Giá Combo</button>
+      <button class="ai-chip" onclick="sendQuickText('Triệt lông nách và chân giá bao nhiêu?')">Giá triệt lông</button>
+      <button class="ai-chip" onclick="sendQuickText('Peel căng bóng có bị bong hay sưng không em?')">Có sưng bong không?</button>
+    </div>
+    <form class="ai-input-bar" onsubmit="handleAiSubmit(event)">
+      <input id="aiPhotoInput" type="file" accept="image/*" style="display:none;" onchange="handleSkinPhoto(event)" />
+      <button type="button" class="ai-upload-btn" title="Gửi ảnh vùng da cần tư vấn" onclick="document.getElementById('aiPhotoInput').click()">📷</button>
+      <input id="aiUserInput" type="text" autocomplete="off" placeholder="Nhắn tình trạng da, hỏi giá hoặc gửi ảnh da..." />
+      <button type="submit" class="ai-send" title="Gửi">➤</button>
+    </form>
+  </div>
+
+  <script src="./spa-config.js"></script>
+  <script>
+    const c = window.SPA_CONFIG;
+    document.title = `${c.brandMain} ${c.brandSub} — ${c.hero.headline}`;
+
+    // Promo Ribbon
+    const ribbon = document.getElementById("promoRibbon");
+    if (c.promoEnabled && c.promoText) ribbon.textContent = c.promoText;
+    else ribbon.style.display = "none";
+
+    // Branding & Hero
+    document.getElementById("brandMain").textContent = c.brandMain;
+    document.getElementById("brandSub").textContent = c.brandSub;
+    document.getElementById("footMain").textContent = c.brandMain;
+    document.getElementById("footSub").textContent = c.brandSub;
+    document.getElementById("aiHeadTitle").textContent = `Trợ lý AI — ${c.brandMain}`;
+
+    const heroEl = document.getElementById("heroBg");
+    heroEl.setAttribute("data-watermark", c.brandMain);
+    if (c.images?.heroBg) heroEl.style.backgroundImage = `url('${c.images.heroBg}')`;
+    if (c.images?.spaceBanner) document.getElementById("spaceBanner").style.backgroundImage = `url('${c.images.spaceBanner}')`;
+    if (c.images?.cosmeticsPhoto) document.getElementById("trustPhoto").style.backgroundImage = `url('${c.images.cosmeticsPhoto}')`;
+
+    document.getElementById("heroTitle").textContent = c.hero.headline;
+    document.getElementById("heroSub").textContent = c.hero.subcopy;
+    document.getElementById("heroStats").innerHTML = c.hero.stats
+      .map(s => `<div><strong>${s.value}</strong><span>${s.label}</span></div>`).join("");
+
+    // Services
+    const icons = {
+      spark: `<svg class="srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>`,
+      glow: `<svg class="srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10l2.1 2.1M2 12h3m14 0h3M4.9 19.1l2.1-2.1m10-10l2.1-2.1"/></svg>`,
+      feather: `<svg class="srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.2 3.8a6 6 0 00-8.5 0L5 10.5V19h8.5l6.7-6.7a6 6 0 000-8.5zM16 8L2 22"/></svg>`,
+      calendar: `<svg class="srv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>`
+    };
+    document.getElementById("srvTitle").textContent = `Dịch vụ tại ${c.brandMain}`;
+    document.getElementById("srvSub").textContent = c.servicesIntro;
+    document.getElementById("srvGrid").innerHTML = c.services
+      .map(s => `<div class="srv-card">${icons[s.icon] || icons.spark}<h3 class="serif">${s.title}</h3><p>${s.desc}</p></div>`).join("");
+
+    // Combos
+    document.getElementById("comboSub").textContent = c.combosIntro;
+    document.getElementById("comboGrid").innerHTML = c.combos
+      .map(cb => `
+        <div class="combo-card">
+          <div class="combo-top">
+            <div><h3 class="serif">${cb.name}</h3><div class="sub">${cb.subtitle}</div></div>
+            <span class="blush-pill">${cb.discountBadge}</span>
+          </div>
+          <div class="combo-price-row">
+            <span class="combo-price">${cb.price}</span>
+            <span class="combo-old">${cb.oldPrice}</span>
+          </div>
+          <div class="combo-per">${cb.perSessionNote}</div>
+          <ul class="breakdown">
+            ${cb.items.map(it => `<li><span>${it.label}</span><span>${it.detail}</span></li>`).join("")}
+          </ul>
+          <a href="#dat-lich" class="btn btn-dark" onclick="pickCombo('${cb.name}')">Đặt lịch ${cb.name}</a>
+        </div>`).join("");
+
+    // Space Banner + Tabbed Price Table
+    document.getElementById("spaceBannerTitle").textContent = `${c.brandMain} ${c.brandSub}`;
+    document.getElementById("spaceBannerSub").textContent = `📍 ${c.locationShort} • ${c.openHours}`;
+
+    let activeTabIdx = 0;
+    function renderPriceTabs() {
+      const tabs = c.priceTabs || [];
+      document.getElementById("priceTabsBar").innerHTML = tabs
+        .map((t, i) => `<button class="tab-btn ${i === activeTabIdx ? 'active' : ''}" onclick="switchPriceTab(${i})">${t.label}</button>`)
+        .join("");
+      const cur = tabs[activeTabIdx] || tabs[0];
+      if (!cur) return;
+      document.getElementById("priceTableCap").textContent = cur.caption;
+      document.getElementById("priceTbody").innerHTML = cur.rows
+        .map(r => `
+          <tr>
+            <td>
+              <div class="zone-name">${r.zone}</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${r.savePercent || 50}%"></div></div>
+            </td>
+            <td class="list-price">${r.listPrice}</td>
+            <td class="spa-price">${r.spaPrice}</td>
+          </tr>`).join("");
+    }
+    function switchPriceTab(idx) { activeTabIdx = idx; renderPriceTabs(); }
+    renderPriceTabs();
+
+    // Trust & Reviews
+    document.getElementById("trustBrandTag").textContent = `${c.brandMain} • ${c.brandSub}`;
+    document.getElementById("trustTitle").textContent = c.trustSection.title;
+    document.getElementById("trustBullets").innerHTML = c.trustSection.bullets.map(b => `<li>${b}</li>`).join("");
+    document.getElementById("trustCta").textContent = c.trustSection.ctaLabel;
+    document.getElementById("reviewsGrid").innerHTML = (c.testimonials || [])
+      .map(t => `<div class="review-card"><p>"${t.quote}"</p><strong>${t.name}</strong><span>${t.tag}</span></div>`).join("");
+
+    // Contact & Mobile Bar
+    document.getElementById("cAddress").textContent = c.locationShort;
+    document.getElementById("cMaps").href = c.mapsUrl;
+    document.getElementById("cHotline").textContent = c.hotlineDisplay;
+    document.getElementById("cHours").textContent = c.openHours;
+    document.getElementById("footRight").textContent = `${c.locationShort} · Zalo ${c.hotlineDisplay}`;
+    document.getElementById("footNote").textContent = c.footerNote;
+    document.getElementById("mobCall").href = "tel:" + c.hotlineDisplay.replace(/\s+/g, "");
+    document.getElementById("mobZalo").href = c.zaloUrl;
+    document.getElementById("fService").innerHTML = c.bookingServices
+      .map(s => `<option value="${s}">${s}</option>`).join("");
+
+    // === LUXURY HUMAN-LIKE MULTI-TURN AI SPA CONCIERGE (TRAINABLE FAQS + NETLIFY FUNCTION / GEMINI) ===
+    const aiTrain = c.aiTraining || {};
+    const aiConsultantName = aiTrain.consultantName || "Minh Anh";
+    document.getElementById("aiAvatar").textContent = aiConsultantName.slice(0, 1).toUpperCase();
+    document.getElementById("aiHeadTitle").textContent = `Chuyên viên ${aiConsultantName} — ${c.brandMain}`;
+    let aiHistory = [];
+    let convState = { topic: null, stage: 0 };
+
+    function nowTimeStr() {
+      const d = new Date();
+      return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function appendAiMsg(html, role) {
+      const box = document.getElementById("aiMessages");
+      const el = document.createElement("div");
+      el.className = "amsg " + role;
+      el.innerHTML = `${html}<span class="amsg-time">${nowTimeStr()}</span>`;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function resetAiChat() {
+      aiHistory = [];
+      convState = { topic: null, stage: 0 };
+      document.getElementById("aiMessages").innerHTML = "";
+      appendAiMsg(
+        `Dạ em chào chị 🌿 Em là <strong>${aiConsultantName} — ${c.brandMain}</strong>.<br/>Chị đang muốn tìm hiểu <strong>chăm da mặt</strong> hay <strong>triệt lông</strong> ạ?`,
+        "bot"
+      );
+    }
+    resetAiChat();
+
+    function toggleAiPanel() {
+      const p = document.getElementById("aiPanel");
+      p.classList.toggle("open");
+      if (p.classList.contains("open")) {
+        setTimeout(() => document.getElementById("aiUserInput")?.focus(), 120);
+      }
+    }
+
+    function sendQuickText(txt) {
+      document.getElementById("aiUserInput").value = txt;
+      handleAiSubmit({ preventDefault() {} });
+    }
+
+    function saveChatLead(phone, note) {
+      try {
+        const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
+        leads.unshift({
+          time: new Date().toLocaleString("vi-VN"),
+          spa: c.brandMain,
+          name: "Khách từ Chat AI",
+          phone,
+          srv: convState.topic ? `Tư vấn ${convState.topic} (Chat AI)` : "Soi da & Tư vấn (Chat AI)",
+          dt: "Liên hệ sớm",
+          note
+        });
+        localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
+      } catch (e) {}
+    }
+
+    function handleSkinPhoto(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = reader.result;
+        appendAiMsg(`<img class="chat-thumb" src="${dataUrl}" alt="Ảnh da khách gửi" />Chị gửi ảnh da nhờ em xem giúp nhé.`, "user");
+        const box = document.getElementById("aiMessages");
+        const typing = document.createElement("div");
+        typing.className = "amsg bot";
+        typing.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
+        box.appendChild(typing);
+        box.scrollTop = box.scrollHeight;
+
+        const base64 = dataUrl.split(",")[1];
+        const geminiVis = await callGeminiIfConfigured("Khách vừa gửi ảnh da. Nhận xét cực ngắn 1-2 câu thật tự nhiên rồi hỏi đúng 1 câu ngắn (đã từng dùng kem/peel ở đâu chưa).", base64, file.type);
+        const fallback = `Em nhận ảnh rồi chị ạ, da hơi thiếu ẩm chút nhưng nền vẫn dễ phục hồi lắm! Gần đây chị có dùng kem đặc trị hay peel ở đâu chưa ạ?`;
+
+        setTimeout(() => {
+          typing.remove();
+          appendAiMsg(geminiVis || fallback, "bot");
+        }, geminiVis ? 100 : 650);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function localSmartReply(raw) {
+      const q = raw.toLowerCase();
+      const cb0 = c.combos?.[0], cb1 = c.combos?.[1];
+
+      // 0. Kiểm tra trước các cặp Hỏi – Đáp vừa được huấn luyện riêng trong Admin!
+      const customFaqs = c.aiTraining?.customFaqs || [];
+      for (const item of customFaqs) {
+        const kws = (item.keywords || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+        if (kws.some(kw => q.includes(kw))) {
+          return item.answer;
+        }
+      }
+
+      // 1. Tự động bắt SĐT & chốt lịch
+      const phoneMatch = raw.replace(/[\.\-\s]/g, "").match(/0\d{9,10}/);
+      if (phoneMatch) {
+        const phone = phoneMatch[0];
+        saveChatLead(phone, raw);
+        return `Dạ em lưu số <strong>${phone}</strong> giữ suất soi da miễn phí rồi ạ ✅ Chị bấm <a href="${c.zaloUrl}" target="_blank" style="color:#9b7a3e;font-weight:600;">Zalo ${c.brandMain}</a> để em gửi lịch trống ngay nhé!`;
+      }
+
+      // 2. Từ chối: chê đắt / suy nghĩ / hỏi chồng
+      if (/(đắt|mắc|cao quá|nhiều tiền|suy nghĩ|hỏi chồng|tốn|chưa có tiền|tham khảo)/.test(q)) {
+        return `Em hiểu chị ạ, bỏ tiền làm đẹp ai cũng phải cân kỹ! Tính theo Combo nhà em chỉ tầm <strong>263k–420k/buổi</strong> thôi, mà qua <strong>soi da trước miễn phí 100%</strong>. Hôm nào rảnh chị ghé soi da thử nhé?`;
+      }
+
+      // 3. Mang thai / Sau sinh / Da mỏng nhạy cảm
+      if (/(bầu|mang thai|sau sinh|cho con bú|nhạy cảm|mỏng|giãn mao mạch|kem trộn|corticoid)/.test(q)) {
+        convState = { topic: "Phục hồi da nhạy cảm", stage: 1 };
+        return `Da nhạy cảm hay sau sinh bên em tuyệt đối không lột tẩy, chỉ phục hồi nền da khỏe dịu nhẹ thôi chị ạ. Hiện da chị có hay bị đỏ rát khi ra nắng không ạ?`;
+      }
+
+      // 4. Lượt 2 Nám (ngắn gọn, mở bước tiếp theo)
+      if (convState.topic === "Trị nám" && convState.stage === 1 && /(mảng|chân sâu|hỗn hợp|chưa|rồi|laser|peel|năm|sinh|bôi)/.test(q)) {
+        convState.stage = 2;
+        return `Vậy dễ xử lý hơn nhiều chị ạ! Bên em có phác đồ <strong>Melastop 40 ngày</strong> không sưng bong, nuôi da khỏe để tránh tái nám. Chị muốn em giữ lịch <strong>soi da miễn phí</strong> xem tầng nám trước không ạ?`;
+      }
+
+      // 5. Lượt 1 Nám
+      if (/(nám|tàn nhang|sắc tố|đốm nâu|sạm)/.test(q)) {
+        convState = { topic: "Trị nám", stage: 1 };
+        return `Ôi nám để lâu đúng là sốt ruột lắm chị ạ. Nám của chị là <strong>nám mảng</strong> hay <strong>đốm chân sâu</strong>, trước giờ chị từng laser hay bôi gì chưa ạ?`;
+      }
+
+      // 6. Đau / Sưng / Bong / Nghỉ dưỡng
+      if (/(đau|sưng|bong|rát|đỏ|nghỉ dưỡng|an toàn|kiêng)/.test(q)) {
+        return `Không sưng, không bong mảng và không cần nghỉ dưỡng đâu chị nhé — làm xong 60 phút đi làm bình thường luôn! Chị định ghé vào <strong>ngày thường hay cuối tuần</strong> ạ?`;
+      }
+
+      // 7. Mụn / Thâm / Lỗ chân lông
+      if (/(mụn|thâm|dầu|lỗ chân lông|bít tắc)/.test(q)) {
+        convState = { topic: "Trị mụn & Detox", stage: 1 };
+        return `Da dầu mụn bên em có <strong>Detox 4F (600k)</strong> và <strong>Trị mụn vi sinh (790k)</strong> dịu viêm rõ sau 7 ngày. Chị đang bị nhiều <strong>mụn ẩn</strong> hay <strong>mụn viêm</strong> ạ?`;
+      }
+
+      // 8. Peel / Căng bóng / Trẻ hóa / Da khô
+      if (/(peel|căng bóng|trẻ hóa|khô|xỉn|lão hóa|nhăn|glow|meso)/.test(q)) {
+        convState = { topic: "Trẻ hóa căng bóng", stage: 1 };
+        return `Da khô xỉn thì làm <strong>Peel The Glow (1,5tr)</strong> hoặc <strong>${cb0?.name} (~420k/buổi)</strong> là căng mướt ngay buổi đầu chị ạ. Chị muốn thử 1 buổi lẻ trước hay xem gói Combo ạ?`;
+      }
+
+      // 9. Triệt lông theo vùng
+      if (/(triệt|lông|nách|mép|tay|chân|bikini|bụng)/.test(q)) {
+        convState = { topic: "Triệt lông SHR", stage: 1 };
+        const shrRows = c.priceTabs?.[0]?.rows || [];
+        const matched = shrRows.filter(r => q.includes(r.zone.toLowerCase().replace("1/2 ", "")));
+        if (matched.length) {
+          const line = matched.map(r => `<strong>${r.zone} ${r.spaPrice}</strong>`).join(" • ");
+          return `Dạ triệt lạnh SHR êm mát giá công khai: ${line}/buổi, không phát sinh thêm ạ. Chị muốn đặt lịch thử buổi đầu hôm nào ạ?`;
+        }
+        return `Triệt lông SHR bên em công khai từ <strong>250k–1,4tr/buổi</strong> (Nách 300k, Mép 250k, Cả tay 1,1tr...). Chị đang quan tâm vùng nào nhất ạ?`;
+      }
+
+      // 10. Hỏi có phải AI không
+      if (/(ai à|bot à|máy à|người thật|gọi điện|trực tiếp)/.test(q)) {
+        return `Dạ em là trợ lý AI trực 24/7 hỗ trợ trả lời nhanh cho chị ạ 😊 Nếu chị muốn <strong>KTV trưởng người thật</strong> gọi trực tiếp, chị nhắn em xin SĐT nha!`;
+      }
+
+      // 11. Hỏi giá / Combo
+      if (/(giá|bao nhiêu|combo|gói|tiền|ưu đãi|khuyến mãi)/.test(q)) {
+        return `Dạ <strong>${cb0?.name}</strong> đang <strong>${cb0?.price}</strong> (~420k/buổi), <strong>${cb1?.name}</strong> là <strong>${cb1?.price}</strong> (~263k/buổi), buổi lẻ từ 250k ạ. Chị đang quan tâm chăm da hay triệt lông để em báo đúng mục nhé?`;
+      }
+
+      // 12. Địa chỉ / Giờ mở cửa
+      if (/(địa chỉ|ở đâu|chỗ nào|giờ|mấy giờ|mở cửa|hotline|zalo)/.test(q)) {
+        return `Dạ spa ở <strong>${c.locationShort}</strong>, mở <strong>${c.openHours}</strong> (có nhận lịch sau 18h). Chị dự kiến ghé khung giờ nào để em giữ phòng riêng ạ?`;
+      }
+
+      // 13. Đặt lịch / Đồng ý
+      if (/(đặt lịch|hẹn|mai|nay|chiều|tối|sáng|giữ chỗ|soi da|ok|có|được|muốn)/.test(q)) {
+        return `Dạ tuyệt vời! Chị nhắn em xin <strong>SĐT Zalo + giờ chị tiện qua</strong> ngay đây để em giữ phòng soi da miễn phí cho mình nhé 🌿`;
+      }
+
+      // 14. Mặc định ngắn gọn
+      return `Dạ em hiểu rồi chị ạ! Chị chia sẻ thêm chút là da chị thuộc <strong>da dầu hay da khô</strong> (hoặc bấm 📷 gửi ảnh vùng da) để em tư vấn sát nhất nha!`;
+    }
+
+    async function callGeminiIfConfigured(userText, imageBase64 = null, imageMime = "image/jpeg") {
+      const tr = c.aiTraining || {};
+      const spaContext = {
+        brandMain: c.brandMain,
+        brandSub: c.brandSub,
+        locationShort: c.locationShort,
+        openHours: c.openHours,
+        hotlineDisplay: c.hotlineDisplay,
+        combos: c.combos,
+        priceTabs: c.priceTabs,
+        aiTraining: tr
+      };
+
+      // 1. Ưu tiên gọi Netlify Function bảo mật (/api/chat) — KHÔNG LỘ API KEY trên trình duyệt!
+      try {
+        const fnRes = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: userText,
+            history: aiHistory.slice(-8),
+            spaContext,
+            imageBase64,
+            imageMime
+          })
+        });
+        if (fnRes.ok) {
+          const fnData = await fnRes.json();
+          if (fnData?.reply) return fnData.reply.replace(/\n/g, "<br/>");
+        }
+      } catch (e) {}
+
+      // 2. Fallback: nếu chạy local / chưa deploy function mà có dán key test trong Admin
+      const apiKey = (c.geminiApiKey || "").trim();
+      if (!apiKey) return null;
+      const sysPrompt = `Bạn là ${tr.consultantName || "Minh Anh"} — Chuyên viên tư vấn trực Zalo/Web của ${c.brandMain} ${c.brandSub} (${c.locationShort}, mở cửa ${c.openHours}, Hotline ${c.hotlineDisplay}).
+Dữ liệu bảng giá: ${JSON.stringify({ combos: c.combos, priceTabs: c.priceTabs })}.
+KIẾN THỨC HUẤN LUYỆN RIÊNG CỦA SPA:
+${tr.extraKnowledge || ""}
+CÁC CÂU HỎI ĐÁP MẪU:
+${JSON.stringify(tr.customFaqs || [])}
+QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu cực ngắn (25–45 chữ), tự nhiên như người thật, kết thúc bằng đúng 1 câu hỏi mở dễ rep."}`;
+
+      const userParts = [{ text: userText }];
+      if (imageBase64) userParts.push({ inlineData: { mimeType: imageMime, data: imageBase64 } });
+      const contents = [...aiHistory.slice(-8), { role: "user", parts: userParts }];
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sysPrompt }] },
+              contents
+            })
+          }
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        return reply ? reply.replace(/\n/g, "<br/>") : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // === LIVE AI SELFIE SKIN SCANNER (CAMERA + UPLOAD + REAL CANVAS PIXEL ANALYSIS + OPTIONAL GEMINI VISION) ===
+    let camStream = null;
+    let lastScanSummary = "";
+
+    function stopSelfieCamera() {
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+      document.getElementById("scanVideo").style.display = "none";
+      document.getElementById("faceOval").style.display = "none";
+      document.getElementById("btnSnap").style.display = "none";
+      document.getElementById("btnStartCam").style.display = "inline-flex";
+    }
+
+    async function startSelfieCamera() {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 } }, audio: false });
+        const v = document.getElementById("scanVideo");
+        v.srcObject = camStream;
+        v.style.display = "block";
+        document.getElementById("scanPlaceholder").style.display = "none";
+        document.getElementById("scanPreview").style.display = "none";
+        document.getElementById("faceOval").style.display = "flex";
+        document.getElementById("btnStartCam").style.display = "none";
+        document.getElementById("btnSnap").style.display = "inline-flex";
+      } catch (err) {
+        alert("Trình duyệt chưa cấp quyền Camera hoặc thiết bị không có webcam. Chị bấm nút 'Tải ảnh Selfie có sẵn' để soi da ngay nhé!");
+        document.getElementById("selfieFileInput").click();
+      }
+    }
+
+    function captureSelfieFrame() {
+      const v = document.getElementById("scanVideo");
+      const canvas = document.getElementById("scanCanvas");
+      canvas.width = v.videoWidth || 640;
+      canvas.height = v.videoHeight || 850;
+      const ctx = canvas.getContext("2d");
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+      stopSelfieCamera();
+      runSkinAnalysis(dataUrl);
+    }
+
+    function handleSelfieUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      stopSelfieCamera();
+      const reader = new FileReader();
+      reader.onload = () => runSkinAnalysis(reader.result);
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function analyzePixels(imgEl) {
+      const canvas = document.getElementById("scanCanvas");
+      const size = 180;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, size, size);
+      // Sample center face region (25%..75%)
+      const data = ctx.getImageData(45, 36, 90, 108).data;
+      let sumLum = 0, sumLum2 = 0, sumRedDiff = 0, brightCount = 0, count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        sumLum += lum;
+        sumLum2 += lum * lum;
+        sumRedDiff += Math.max(0, r - g);
+        if (lum > 205) brightCount++;
+        count++;
+      }
+      const meanLum = sumLum / count;
+      const variance = Math.max(0, sumLum2 / count - meanLum * meanLum);
+      const stdDev = Math.sqrt(variance);
+      const avgRed = sumRedDiff / count;
+      const glowRatio = brightCount / count;
+
+      const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, Math.round(n)));
+      const evenness = clamp(92 - stdDev * 0.55, 62, 92);
+      const hydration = clamp(66 + glowRatio * 75 + (meanLum - 120) * 0.12, 60, 91);
+      const calm = clamp(93 - Math.max(0, avgRed - 18) * 0.9, 64, 94);
+      const texture = clamp(89 - stdDev * 0.42, 63, 91);
+      const total = Math.round((evenness + hydration + calm + texture) / 4);
+      return { total, evenness, hydration, calm, texture };
+    }
+
+    function runSkinAnalysis(dataUrl) {
+      const img = document.getElementById("scanPreview");
+      img.onload = async () => {
+        img.style.display = "block";
+        document.getElementById("scanPlaceholder").style.display = "none";
+        document.getElementById("scanLaser").style.display = "block";
+        document.getElementById("scanIdleState").style.display = "none";
+        document.getElementById("scanDoneState").style.display = "none";
+        document.getElementById("scanLoadingState").style.display = "block";
+
+        const m = analyzePixels(img);
+        const lowestKey = [
+          { key: "evenness", val: m.evenness, label: "Sắc tố & độ đều màu", rec: "Phác đồ Melastop 3+3 hoặc Laser Toning đều màu" },
+          { key: "hydration", val: m.hydration, label: "Độ ẩm & căng bóng", rec: "Peel căng bóng The Glow Revolution + Điện di khóa ẩm" },
+          { key: "calm", val: m.calm, label: "Độ dịu nhẹ nền da", rec: "Detox 4F dịu nhẹ + Điện di phục hồi hàng rào da" },
+          { key: "texture", val: m.texture, label: "Bề mặt & lỗ chân lông", rec: "Detox 4F làm sạch sâu + Peel căng bóng mịn da" }
+        ].sort((a, b) => a.val - b.val)[0];
+
+        const base64 = dataUrl.split(",")[1];
+        const aiText = await callGeminiIfConfigured(
+          `Hãy nhận xét ngắn gọn trong 3 câu (ấm áp, chuyên môn, không nói quá) về ảnh Selfie soi da này. Chỉ số đo được: Tổng ${m.total}/100, Đều màu ${m.evenness}, Độ ẩm căng bóng ${m.hydration}, Dịu nhẹ ${m.calm}, Bề mặt ${m.texture}. Gợi ý 1 liệu trình phù hợp nhất tại ${c.brandMain}.`,
+          base64,
+          "image/jpeg"
+        );
+
+        setTimeout(() => {
+          document.getElementById("scanLaser").style.display = "none";
+          document.getElementById("scanLoadingState").style.display = "none";
+          document.getElementById("scanDoneState").style.display = "block";
+          document.getElementById("skinTotalScore").textContent = m.total;
+          document.getElementById("skinHeadline").textContent =
+            m.total >= 82 ? "Nền da khá khỏe & sáng" : m.total >= 74 ? "Nền da tốt, cần bổ sung ẩm & đều màu" : "Nên ưu tiên phục hồi & cấp ẩm sâu";
+          document.getElementById("skinSummaryTag").textContent = `Điểm cần ưu tiên nhất: ${lowestKey.label} (${lowestKey.val}/100)`;
+
+          const rows = [
+            { name: "Độ đều màu & Sắc tố", val: m.evenness },
+            { name: "Độ ẩm & Căng bóng", val: m.hydration },
+            { name: "Độ dịu nhẹ / Ít kích ứng", val: m.calm },
+            { name: "Bề mặt & Lỗ chân lông", val: m.texture }
+          ];
+          document.getElementById("skinMetricList").innerHTML = rows.map(r => `
+            <div class="metric-row">
+              <div class="m-top"><span>${r.name}</span><strong>${r.val}/100</strong></div>
+              <div class="metric-bar"><div class="metric-fill" style="width:${r.val}%"></div></div>
+            </div>`).join("");
+
+          document.getElementById("skinAdviceBox").innerHTML = aiText ||
+            `<strong>Nhận xét nhanh:</strong> Nền da tổng thể đạt <strong>${m.total}/100</strong>, hiện cần ưu tiên nhất mảng <strong>${lowestKey.label.toLowerCase()}</strong>.<br/><br/><strong>Gợi ý phù hợp tại ${c.brandMain}:</strong> <em>${lowestKey.rec}</em> (hoặc chọn <strong>${c.combos?.[0]?.name}</strong> chỉ ~420k/buổi để chăm toàn diện).`;
+
+          lastScanSummary = `Kết quả Soi da AI trên web: ${m.total}/100 (Đều màu ${m.evenness}, Ẩm căng bóng ${m.hydration}, Dịu nhẹ ${m.calm}, Bề mặt ${m.texture}). Gợi ý: ${lowestKey.rec}.`;
+        }, aiText ? 400 : 1800);
+      };
+      img.src = dataUrl;
+    }
+
+    function sendScanToBooking() {
+      const noteEl = document.getElementById("fNote");
+      if (noteEl && lastScanSummary) noteEl.value = lastScanSummary;
+    }
+
+    function resetScanner() {
+      stopSelfieCamera();
+      document.getElementById("scanPreview").style.display = "none";
+      document.getElementById("scanPlaceholder").style.display = "block";
+      document.getElementById("scanDoneState").style.display = "none";
+      document.getElementById("scanIdleState").style.display = "block";
+    }
+
+    async function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("aiUserInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      input.value = "";
+      appendAiMsg(txt.replace(/</g, "&lt;"), "user");
+
+      const box = document.getElementById("aiMessages");
+      const typing = document.createElement("div");
+      typing.className = "amsg bot";
+      typing.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
+      box.appendChild(typing);
+      box.scrollTop = box.scrollHeight;
+
+      const geminiReply = await callGeminiIfConfigured(txt);
+      const finalReply = geminiReply || localSmartReply(txt);
+
+      setTimeout(() => {
+        typing.remove();
+        appendAiMsg(finalReply, "bot");
+        aiHistory.push({ role: "user", parts: [{ text: txt }] });
+        aiHistory.push({ role: "model", parts: [{ text: finalReply.replace(/<[^>]+>/g, " ") }] });
+      }, geminiReply ? 80 : 620);
+    }
+
+    function pickCombo(name) {
+      const sel = document.getElementById("fService");
+      for (const o of sel.options) {
+        if (o.value.startsWith(name)) { sel.value = o.value; break; }
+      }
+    }
+
+    function composeZaloMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const phone = document.getElementById("fPhone").value.trim();
+      const srv = document.getElementById("fService").value;
+      const dt = document.getElementById("fDate").value || "Linh hoạt theo lịch trống";
+      const note = document.getElementById("fNote").value.trim() || "Không có";
+      const msg =
+`Chào ${c.brandMain} ${c.brandSub}, mình muốn đặt lịch:
+- Họ tên: ${name}
+- SĐT: ${phone}
+- Dịch vụ: ${srv}
+- Ngày dự kiến: ${dt}
+- Ghi chú: ${note}`;
+
+      // Lưu lead vào localStorage để trang Admin hiển thị ngay
+      try {
+        const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
+        leads.unshift({ time: new Date().toLocaleString("vi-VN"), spa: c.brandMain, name, phone, srv, dt, note });
+        localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
+      } catch (err) {}
+
+      document.getElementById("composedText").textContent = msg;
+      document.getElementById("openZaloNow").href = c.zaloUrl;
+      document.getElementById("composedBox").style.display = "block";
+    }
+
+    function copyComposed() {
+      const txt = document.getElementById("composedText").textContent;
+      navigator.clipboard?.writeText(txt);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "✓ Đã sao chép!";
+      setTimeout(() => btn.textContent = "Sao chép tin nhắn", 2000);
+    }
+  </script>
+</body>
+</html>
