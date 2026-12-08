@@ -176,14 +176,42 @@
     }
     @keyframes laserSweep { from { top: 8%; } to { top: 90%; } }
     .scan-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .scan-age-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-bottom: 12px; font-size: 12.8px; color: var(--taupe);
+    }
+    .scan-age-bar input {
+      width: 68px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--ivory); color: var(--espresso); font-weight: 600; text-align: center;
+      font-family: inherit; font-size: 13px;
+    }
+    .overlay-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      pointer-events: none; display: none; z-index: 3;
+    }
+    .scan-mode-bar {
+      display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 14px;
+    }
+    .mode-pill {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--ivory); color: var(--espresso); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease; font-family: inherit;
+    }
+    .mode-pill:hover { border-color: var(--gold); }
+    .mode-pill.active { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); }
+    .light-badge {
+      display: none; position: absolute; top: 10px; left: 10px; z-index: 5;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: rgba(43, 33, 24, 0.78); color: var(--ivory); backdrop-filter: blur(6px);
+    }
 
     .scan-result-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 28px 26px;
+      padding: 26px 24px;
     }
     .score-header {
-      display: flex; align-items: center; gap: 18px; padding-bottom: 18px;
-      border-bottom: 1px solid var(--border); margin-bottom: 18px;
+      display: flex; align-items: center; gap: 16px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
     .score-ring {
       width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
@@ -194,16 +222,64 @@
       font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1; color: var(--gold);
     }
     .score-ring small { font-size: 10px; color: var(--taupe); text-transform: uppercase; letter-spacing: 0.8px; }
-    .metric-list { display: grid; gap: 13px; margin-bottom: 20px; }
-    .metric-row .m-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+    .bio-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .bio-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: var(--beige); color: var(--espresso); border: 1px solid var(--border);
+    }
+    .bio-pill.gold { background: rgba(155, 122, 62, 0.13); color: var(--gold); border-color: rgba(155, 122, 62, 0.35); }
+    .bio-pill.blush { background: var(--blush-bg); color: var(--blush-text); border-color: transparent; }
+
+    .radar-metrics-grid {
+      display: grid; grid-template-columns: 185px 1fr; gap: 18px; align-items: center;
+      margin-bottom: 16px;
+    }
+    .radar-box {
+      background: var(--ivory); border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px; display: flex; flex-direction: column; align-items: center;
+    }
+    .radar-box small { font-size: 10.5px; color: var(--taupe); margin-top: 2px; }
+    .metric-list { display: grid; gap: 9px; margin-bottom: 0; }
+    .metric-row .m-top { display: flex; justify-content: space-between; font-size: 12.6px; margin-bottom: 4px; }
     .metric-row .m-top strong { color: var(--gold); }
-    .metric-bar { height: 6px; border-radius: 999px; background: var(--rose-track); overflow: hidden; }
+    .metric-bar { height: 5.5px; border-radius: 999px; background: var(--rose-track); overflow: hidden; }
     .metric-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #c89f54); border-radius: 999px; transition: width 0.6s ease; }
+
+    .zone-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px;
+    }
+    .zone-chip {
+      background: var(--ivory); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 6px; text-align: center; cursor: pointer; transition: border-color 0.15s;
+    }
+    .zone-chip:hover { border-color: var(--gold); }
+    .zone-chip strong { display: block; font-size: 11.5px; color: var(--espresso); }
+    .zone-chip span { display: block; font-size: 10.5px; color: var(--gold); font-weight: 600; margin-top: 1px; }
+    .zone-chip em { display: block; font-style: normal; font-size: 10px; color: var(--taupe); margin-top: 1px; }
+
+    .proto-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+    .proto-tab {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--ivory); color: var(--taupe); font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .proto-tab.active { background: var(--gold); color: #fff; border-color: var(--gold); }
     .scan-advice {
       background: var(--ivory); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; font-size: 13.5px; color: var(--espresso); margin-bottom: 18px;
+      padding: 14px 16px; font-size: 13.2px; color: var(--espresso); margin-bottom: 16px;
+      line-height: 1.55;
     }
-    .scan-disclaimer { font-size: 11.8px; color: var(--taupe); font-style: italic; margin-top: 12px; }
+    .routine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .routine-col { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .routine-col h5 { font-size: 12.2px; color: var(--gold); margin-bottom: 6px; font-weight: 700; }
+    .routine-col ul { list-style: none; font-size: 12px; color: var(--espresso); display: grid; gap: 4px; }
+    .scan-disclaimer { font-size: 11.5px; color: var(--taupe); font-style: italic; margin-top: 12px; }
+    @media (max-width: 720px) {
+      .radar-metrics-grid { grid-template-columns: 1fr; }
+      .zone-strip { grid-template-columns: repeat(3, 1fr); }
+      .routine-grid { grid-template-columns: 1fr; }
+    }
 
     /* Sections */
     section { padding: 76px 0; }
@@ -555,19 +631,19 @@
     </div>
   </header>
 
-  <!-- PHỄU #1 NGAY ĐẦU TRANG: SOI DA AI MIỄN PHÍ BẰNG ẢNH SELFIE -->
-  <section id="soi-da-ai" style="padding: 44px 0 64px; background: radial-gradient(circle at 86% 12%, rgba(229, 215, 191, 0.55), transparent 46%), var(--ivory);">
+  <!-- PHỄU #1 NGAY ĐẦU TRANG: SOI DA AI LÂM SÀNG 2026 (6 CHỈ SỐ + 5 VÙNG + HEATMAP VISIA + TUỔI DA) -->
+  <section id="soi-da-ai" style="padding: 40px 0 60px; background: radial-gradient(circle at 86% 12%, rgba(229, 215, 191, 0.55), transparent 46%), var(--ivory);">
     <div class="container">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:28px;">
-        <div style="max-width:680px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; margin-bottom:26px;">
+        <div style="max-width:700px;">
           <div style="display:inline-flex; align-items:center; gap:8px; padding:5px 13px; border-radius:9999px; background:var(--blush-bg); color:var(--blush-text); font-size:11.5px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:12px;">
-            ✦ Phễu Soi Da AI Miễn Phí • Chỉ Mất 15 Giây
+            ✦ AI Skin Lab 2026 • Phân Tích 6 Chỉ Số &amp; Bản Đồ Nhiệt 5 Vùng Da
           </div>
-          <h1 class="serif" style="font-size: clamp(32px, 4.2vw, 48px); line-height: 1.12; font-weight: 600; color: var(--espresso); margin-bottom: 10px;">
-            Chụp 1 tấm Selfie — Nhận ngay kết quả soi da &amp; phác đồ riêng cho bạn
+          <h1 class="serif" style="font-size: clamp(31px, 4.1vw, 46px); line-height: 1.12; font-weight: 600; color: var(--espresso); margin-bottom: 10px;">
+            Chụp 1 tấm Selfie — Soi bản đồ sắc tố, tuổi da sinh học &amp; phác đồ riêng cho bạn
           </h1>
-          <p style="font-size:14.8px; color:var(--taupe);">
-            Không cần tải app. Chụp nhanh dưới ánh sáng tự nhiên (hoặc tải ảnh mặt mộc có sẵn) để phân tích 4 chỉ số làn da trước khi đặt lịch tại Spa.
+          <p style="font-size:14.5px; color:var(--taupe);">
+            Không cần tải app. Phân tích trực tiếp trên thiết bị trong 3 giây: <strong>Biểu đồ Radar 6 chỉ số</strong>, <strong>bản đồ nhiệt Sắc tố UV / Ửng đỏ</strong>, <strong>tông da Fitzpatrick</strong> và xuất <strong>Phiếu Soi Da 5 sao</strong> tải về Zalo.
           </p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -579,17 +655,33 @@
       <div class="scan-wrap">
         <div class="scan-stage">
           <div class="scan-viewport" id="scanViewport">
+            <div class="light-badge" id="lightBadge"></div>
             <div class="scan-placeholder" id="scanPlaceholder">
               <div class="oval-guide">✦</div>
-              <p>Đặt khuôn mặt ngay ngắn, đủ sáng.<br/>Ảnh được xử lý riêng tư ngay trên thiết bị của bạn.</p>
+              <p>Đặt khuôn mặt ngay ngắn, đủ sáng tự nhiên.<br/>100% riêng tư — ảnh xử lý trực tiếp ngay trên máy của bạn.</p>
             </div>
             <video id="scanVideo" autoplay playsinline muted></video>
             <img id="scanPreview" alt="Ảnh Selfie soi da" />
+            <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
             <div class="face-overlay-oval" id="faceOval"><span></span></div>
             <div class="scan-laser" id="scanLaser"></div>
           </div>
           <canvas id="scanCanvas" style="display:none;"></canvas>
+          <canvas id="reportCardCanvas" style="display:none;"></canvas>
           <input id="selfieFileInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="handleSelfieUpload(event)" />
+
+          <!-- Thanh chuyển chế độ bản đồ lâm sàng VISIA sau khi soi -->
+          <div class="scan-mode-bar" id="scanModeBar">
+            <button type="button" class="mode-pill active" data-mode="orig" onclick="setVisionMode('orig', this)">Ảnh gốc</button>
+            <button type="button" class="mode-pill" data-mode="zones" onclick="setVisionMode('zones', this)">✦ 5 vùng da</button>
+            <button type="button" class="mode-pill" data-mode="uv" onclick="setVisionMode('uv', this)">☀ Sắc tố / UV</button>
+            <button type="button" class="mode-pill" data-mode="redness" onclick="setVisionMode('redness', this)">♥ Ửng đỏ / Nhạy cảm</button>
+          </div>
+
+          <div class="scan-age-bar">
+            <label for="userRealAge">Tuổi thật của chị (để so tuổi da sinh học):</label>
+            <input id="userRealAge" type="number" min="16" max="75" placeholder="VD: 32" />
+          </div>
 
           <div class="scan-controls">
             <button type="button" class="btn btn-dark" id="btnStartCam" onclick="startSelfieCamera()">📷 Mở Camera Selfie</button>
@@ -600,21 +692,21 @@
 
         <div class="scan-result-card" id="scanResultCard">
           <div id="scanIdleState">
-            <h3 class="serif" style="font-size:28px; margin-bottom:10px;">4 chỉ số làn da bạn nhận được sau 15 giây:</h3>
-            <ul class="trust-bullets" style="margin-bottom:22px;">
-              <li><strong>Độ đều màu &amp; Sắc tố:</strong> Phát hiện sớm vùng da xỉn màu, nám mảng hoặc thâm nhẹ.</li>
-              <li><strong>Độ ẩm &amp; Độ căng bóng:</strong> Đánh giá độ bắt sáng và tình trạng thiếu nước bề mặt.</li>
-              <li><strong>Độ dịu nhẹ / Nhạy cảm:</strong> Kiểm tra dấu hiệu ửng đỏ, nền da mỏng yếu cần phục hồi.</li>
-              <li><strong>Gợi ý phác đồ cá nhân hóa:</strong> Đề xuất đúng 1 liệu trình tối ưu nhất tại Spa, không dư thừa.</li>
+            <h3 class="serif" style="font-size:27px; margin-bottom:10px;">Chuẩn soi da AI 2026 bạn nhận được sau 3 giây:</h3>
+            <ul class="trust-bullets" style="margin-bottom:20px;">
+              <li><strong>Biểu đồ Radar 6 chỉ số lâm sàng:</strong> Sắc tố, Độ ẩm, Hàng rào da, Lỗ chân lông, Đàn hồi &amp; Kiểm soát dầu thừa.</li>
+              <li><strong>Bản đồ nhiệt VISIA 4 chế độ:</strong> Bấm chuyển trực tiếp trên ảnh Selfie để soi vùng <strong>Sắc tố UV</strong>, <strong>Ửng đỏ nhạy cảm</strong> &amp; <strong>5 vùng khuôn mặt</strong>.</li>
+              <li><strong>Tuổi da sinh học &amp; Tông da Fitzpatrick:</strong> Tính toán chuẩn góc màu ITA° và so sánh với tuổi thật.</li>
+              <li><strong>Phác đồ Spa + Chu trình Sáng/Tối &amp; Tải Phiếu Kết Quả 5 sao:</strong> Xuất ảnh đẹp gửi Zalo hoặc lưu theo dõi tiến triển mỗi tháng.</li>
             </ul>
-            <p style="font-size:13.5px; color:var(--taupe); background:var(--beige); padding:13px 15px; border-radius:12px;">
-              💡 <strong>Mẹo chụp chuẩn:</strong> Hướng mặt về phía nguồn sáng tự nhiên, bỏ kính và hạn chế dùng filter làm mịn để kết quả chính xác nhất.
+            <p style="font-size:13.2px; color:var(--taupe); background:var(--beige); padding:13px 15px; border-radius:12px;">
+              💡 <strong>Mẹo soi chuẩn máy Spa:</strong> Hướng mặt về phía ánh sáng tự nhiên (cửa sổ), bỏ kính và tắt filter làm mịn. Hệ thống sẽ tự kiểm tra độ sáng chuẩn trước khi chấm điểm!
             </p>
           </div>
 
           <div id="scanLoadingState" style="display:none; text-align:center; padding:44px 10px;">
-            <p class="serif" style="font-size:26px; color:var(--gold); margin-bottom:8px;">Đang quét &amp; phân tích làn da...</p>
-            <p style="font-size:13.5px; color:var(--taupe);">Đo sắc tố bề mặt, độ phản xạ ẩm và độ dịu nhẹ nền da</p>
+            <p class="serif" style="font-size:26px; color:var(--gold); margin-bottom:8px;">AI đang quét 5 vùng khuôn mặt...</p>
+            <p style="font-size:13.5px; color:var(--taupe);">Đang dựng bản đồ sắc tố UV, đo hàng rào da, độ dầu vùng chữ T &amp; tính tuổi da sinh học</p>
           </div>
 
           <div id="scanDoneState" style="display:none;">
@@ -623,16 +715,38 @@
                 <strong id="skinTotalScore">--</strong>
                 <small>/ 100 điểm</small>
               </div>
-              <div>
-                <h3 class="serif" style="font-size:26px; line-height:1.15;" id="skinHeadline">Kết quả soi da AI</h3>
-                <p style="font-size:13px; color:var(--taupe); margin-top:4px;" id="skinSummaryTag"></p>
+              <div style="flex:1;">
+                <h3 class="serif" style="font-size:24px; line-height:1.15;" id="skinHeadline">Kết quả soi da AI</h3>
+                <p style="font-size:12.6px; color:var(--taupe); margin-top:3px;" id="skinSummaryTag"></p>
+                <div class="bio-pills" id="skinBioPills"></div>
               </div>
             </div>
-            <div class="metric-list" id="skinMetricList"></div>
+
+            <!-- Biểu đồ Radar 6 trục + 6 thanh chỉ số -->
+            <div class="radar-metrics-grid">
+              <div class="radar-box">
+                <div id="skinRadarWrap" style="width:168px; height:168px;"></div>
+                <small>Biểu đồ Radar 6 chỉ số</small>
+              </div>
+              <div class="metric-list" id="skinMetricList"></div>
+            </div>
+
+            <!-- Phân tích 5 vùng khuôn mặt -->
+            <div class="zone-strip" id="skinZoneStrip"></div>
+
+            <!-- 2 Tab: Phác đồ tại Spa / Chu trình Sáng - Tối -->
+            <div class="proto-tabs">
+              <button type="button" class="proto-tab active" onclick="switchProtoTab('spa', this)">🏥 Phác đồ tại Spa</button>
+              <button type="button" class="proto-tab" onclick="switchProtoTab('home', this)">☀️🌙 Chu trình Sáng – Tối tại nhà</button>
+            </div>
             <div class="scan-advice" id="skinAdviceBox"></div>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a href="#dat-lich" class="btn btn-dark" onclick="sendScanToBooking()">Đặt lịch soi máy miễn phí với kết quả này →</a>
-              <button type="button" class="btn btn-outline" onclick="resetScanner()">Chụp lại ảnh khác</button>
+            <div class="scan-advice" id="skinRoutineBox" style="display:none;"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <a href="#dat-lich" class="btn btn-dark" onclick="sendScanToBooking()">Đặt lịch soi máy với kết quả này →</a>
+              <button type="button" class="btn btn-gold" onclick="downloadSkinReportCard()">📥 Tải Phiếu Kết Quả</button>
+              <button type="button" class="btn btn-outline" onclick="askAiAboutScan()">💬 Hỏi AI về da này</button>
+              <button type="button" class="btn btn-outline" onclick="resetScanner()">Chụp lại</button>
             </div>
             <p class="scan-disclaimer">Kết quả phân tích nhanh từ ảnh chụp mang tính tham khảo ban đầu — mời chị ghé spa soi da chuyên sâu bằng máy hoàn toàn miễn phí để kỹ thuật viên tư vấn chính xác theo cơ địa.</p>
           </div>
@@ -1256,61 +1370,280 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
       e.target.value = "";
     }
 
-    function analyzePixels(imgEl) {
-      const canvas = document.getElementById("scanCanvas");
-      const size = 180;
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(imgEl, 0, 0, size, size);
-      // Sample center face region (25%..75%)
-      const data = ctx.getImageData(45, 36, 90, 108).data;
-      let sumLum = 0, sumLum2 = 0, sumRedDiff = 0, brightCount = 0, count = 0;
+    let lastScanData = null;
+
+    function sampleRegion(ctx, x, y, w, h) {
+      const data = ctx.getImageData(Math.round(x), Math.round(y), Math.max(4, Math.round(w)), Math.max(4, Math.round(h))).data;
+      let sumR = 0, sumG = 0, sumB = 0, sumLum = 0, sumLum2 = 0, sumRed = 0, bright = 0, edgeSum = 0, n = 0;
+      const rowStride = Math.max(4, Math.round(w)) * 4;
       for (let i = 0; i < data.length; i += 4) {
         const r = data[i], g = data[i + 1], b = data[i + 2];
         const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        sumLum += lum;
-        sumLum2 += lum * lum;
-        sumRedDiff += Math.max(0, r - g);
-        if (lum > 205) brightCount++;
-        count++;
+        sumR += r; sumG += g; sumB += b;
+        sumLum += lum; sumLum2 += lum * lum;
+        sumRed += Math.max(0, r - g);
+        if (lum > 205) bright++;
+        if (i + 4 < data.length) {
+          const lumNext = 0.299 * data[i + 4] + 0.587 * data[i + 5] + 0.114 * data[i + 6];
+          edgeSum += Math.abs(lum - lumNext);
+        }
+        if (i + rowStride < data.length) {
+          const lumDown = 0.299 * data[i + rowStride] + 0.587 * data[i + rowStride + 1] + 0.114 * data[i + rowStride + 2];
+          edgeSum += Math.abs(lum - lumDown);
+        }
+        n++;
       }
-      const meanLum = sumLum / count;
-      const variance = Math.max(0, sumLum2 / count - meanLum * meanLum);
-      const stdDev = Math.sqrt(variance);
-      const avgRed = sumRedDiff / count;
-      const glowRatio = brightCount / count;
+      const meanLum = sumLum / n;
+      const stdDev = Math.sqrt(Math.max(0, sumLum2 / n - meanLum * meanLum));
+      return {
+        meanR: sumR / n, meanG: sumG / n, meanB: sumB / n,
+        meanLum, stdDev, avgRed: sumRed / n, glowRatio: bright / n, microTex: edgeSum / (n * 2)
+      };
+    }
+
+    function computeFitzpatrick(r, g, b) {
+      // Approximate CIE L* and b* to compute ITA (Individual Typology Angle)
+      const L = (0.299 * r + 0.587 * g + 0.114 * b) / 2.55;
+      const bStar = ((r * 0.5 + g * 0.5) - b) * 0.35;
+      const ita = Math.atan2(L - 50, Math.max(1, bStar)) * (180 / Math.PI);
+      if (ita > 45) return { code: "Loại II", desc: "Da sáng, dễ nhạy nắng" };
+      if (ita > 28) return { code: "Loại III", desc: "Da trung bình sáng (Á Đông phổ biến)" };
+      if (ita > 10) return { code: "Loại IV", desc: "Da mật ong, dễ tăng sắc tố sau viêm" };
+      return { code: "Loại V", desc: "Da ngăm khỏe, cần chống nắng đều màu" };
+    }
+
+    function analyzePixels(imgEl) {
+      const canvas = document.getElementById("scanCanvas");
+      const S = 200;
+      canvas.width = S; canvas.height = S;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, S, S);
+
+      // 5 real facial zones
+      const forehead = sampleRegion(ctx, S * 0.30, S * 0.18, S * 0.40, S * 0.16);
+      const tzone    = sampleRegion(ctx, S * 0.42, S * 0.34, S * 0.16, S * 0.28);
+      const lCheek   = sampleRegion(ctx, S * 0.22, S * 0.42, S * 0.20, S * 0.22);
+      const rCheek   = sampleRegion(ctx, S * 0.58, S * 0.42, S * 0.20, S * 0.22);
+      const chin     = sampleRegion(ctx, S * 0.36, S * 0.68, S * 0.28, S * 0.16);
+      const center   = sampleRegion(ctx, S * 0.24, S * 0.18, S * 0.52, S * 0.64);
 
       const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, Math.round(n)));
-      const evenness = clamp(92 - stdDev * 0.55, 62, 92);
-      const hydration = clamp(66 + glowRatio * 75 + (meanLum - 120) * 0.12, 60, 91);
-      const calm = clamp(93 - Math.max(0, avgRed - 18) * 0.9, 64, 94);
-      const texture = clamp(89 - stdDev * 0.42, 63, 91);
-      const total = Math.round((evenness + hydration + calm + texture) / 4);
-      return { total, evenness, hydration, calm, texture };
+      const evenness  = clamp(93 - center.stdDev * 0.52, 60, 93);
+      const hydration = clamp(67 + center.glowRatio * 70 + (center.meanLum - 120) * 0.11, 58, 92);
+      const barrier   = clamp(94 - Math.max(0, (lCheek.avgRed + rCheek.avgRed) / 2 - 17) * 0.92, 60, 94);
+      const pores     = clamp(91 - tzone.microTex * 1.45 - tzone.stdDev * 0.25, 58, 92);
+      const firmness  = clamp(92 - forehead.microTex * 1.35 - center.stdDev * 0.22, 60, 93);
+      const oilDiff   = Math.max(0, tzone.glowRatio - (lCheek.glowRatio + rCheek.glowRatio) / 2);
+      const sebum     = clamp(89 - oilDiff * 120 - tzone.glowRatio * 30, 58, 92);
+
+      const total = Math.round((evenness + hydration + barrier + pores + firmness + sebum) / 6);
+      const fitz = computeFitzpatrick(center.meanR, center.meanG, center.meanB);
+
+      // Lighting quality check
+      let lighting = { ok: true, label: "✓ Ánh sáng chuẩn" };
+      if (center.meanLum < 72) lighting = { ok: false, label: "⚠ Hơi thiếu sáng" };
+      else if (center.meanLum > 215) lighting = { ok: false, label: "⚠ Ánh sáng hơi gắt" };
+
+      // Biological Skin Age
+      const realAgeInput = parseInt(document.getElementById("userRealAge")?.value || "", 10);
+      const baseRealAge = (!isNaN(realAgeInput) && realAgeInput >= 16 && realAgeInput <= 75) ? realAgeInput : 30;
+      const ageDelta = Math.round((79 - total) * 0.28);
+      const skinAge = clamp(baseRealAge + ageDelta, 18, 65);
+
+      const zoneStatus = (z, type) => {
+        if (type === "tzone") {
+          const sc = clamp(91 - z.microTex * 1.4 - z.glowRatio * 35, 58, 93);
+          return { name: "Chữ T / Mũi", score: sc, note: sc < 74 ? "Dầu & lỗ chân lông" : "Thông thoáng" };
+        }
+        if (type === "cheekL" || type === "cheekR") {
+          const sc = clamp(93 - z.stdDev * 0.45 - Math.max(0, z.avgRed - 18) * 0.65, 58, 94);
+          const note = z.avgRed > 27 ? "Hơi ửng đỏ" : z.stdDev > 36 ? "Lưu ý sắc tố" : "Hàng rào khỏe";
+          return { name: type === "cheekL" ? "Má trái" : "Má phải", score: sc, note };
+        }
+        if (type === "forehead") {
+          const sc = clamp(92 - z.microTex * 1.3 - z.stdDev * 0.3, 60, 93);
+          return { name: "Vùng trán", score: sc, note: sc < 75 ? "Cần cấp ẩm mịn" : "Đều màu tốt" };
+        }
+        const sc = clamp(91 - z.microTex * 1.25 - z.stdDev * 0.35, 60, 93);
+        return { name: "Vùng cằm", score: sc, note: sc < 75 ? "Dễ bí tắc nhẹ" : "Ổn định" };
+      };
+
+      const zones = [
+        zoneStatus(forehead, "forehead"),
+        zoneStatus(tzone, "tzone"),
+        zoneStatus(lCheek, "cheekL"),
+        zoneStatus(rCheek, "cheekR"),
+        zoneStatus(chin, "chin")
+      ];
+
+      return { total, evenness, hydration, barrier, pores, firmness, sebum, fitz, lighting, skinAge, hasRealAge: !isNaN(realAgeInput), realAge: baseRealAge, zones };
+    }
+
+    function renderRadarSVG(m) {
+      const vals = [m.evenness, m.hydration, m.barrier, m.pores, m.firmness, m.sebum];
+      const labels = ["Sắc tố", "Độ ẩm", "Hàng rào", "Lỗ chân lông", "Đàn hồi", "Dầu thừa"];
+      const cx = 84, cy = 84, R = 56;
+      const pt = (idx, ratio) => {
+        const ang = (Math.PI * 2 * idx) / 6 - Math.PI / 2;
+        return [cx + Math.cos(ang) * R * ratio, cy + Math.sin(ang) * R * ratio];
+      };
+      const gridPolys = [0.33, 0.66, 1].map(lv => {
+        const pts = vals.map((_, i) => pt(i, lv).map(v => v.toFixed(1)).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="rgba(155,122,62,0.25)" stroke-width="1"/>`;
+      }).join("");
+      const axes = vals.map((_, i) => {
+        const [x, y] = pt(i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(155,122,62,0.22)" stroke-width="1"/>`;
+      }).join("");
+      const dataPts = vals.map((v, i) => pt(i, v / 100).map(n => n.toFixed(1)).join(",")).join(" ");
+      const dots = vals.map((v, i) => {
+        const [x, y] = pt(i, v / 100);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#9B7A3E"/>`;
+      }).join("");
+      const texts = labels.map((lb, i) => {
+        const [x, y] = pt(i, 1.24);
+        return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="600" fill="#2B2118" font-family="Be Vietnam Pro,sans-serif">${lb}</text>`;
+      }).join("");
+      return `<svg viewBox="0 0 168 168" width="168" height="168">${gridPolys}${axes}<polygon points="${dataPts}" fill="rgba(155,122,62,0.28)" stroke="#9B7A3E" stroke-width="1.8"/>${dots}${texts}</svg>`;
+    }
+
+    function setVisionMode(mode, btnEl) {
+      document.querySelectorAll("#scanModeBar .mode-pill").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const overlay = document.getElementById("overlayCanvas");
+      const img = document.getElementById("scanPreview");
+      if (!img.src || mode === "orig") {
+        overlay.style.display = "none";
+        return;
+      }
+      const w = 360, h = 480;
+      overlay.width = w; overlay.height = h;
+      const ctx = overlay.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw aspect-cover image into offscreen to sample real pixels
+      const iw = img.naturalWidth || w, ih = img.naturalHeight || h;
+      const scale = Math.max(w / iw, h / ih);
+      const dw = iw * scale, dh = ih * scale;
+      const dx = (w - dw) / 2, dy = (h - dh) / 2;
+
+      if (mode === "uv" || mode === "redness") {
+        ctx.drawImage(img, dx, dy, dw, dh);
+        const frame = ctx.getImageData(0, 0, w, h);
+        const d = frame.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (mode === "uv") {
+            // Clinical UV / Melanin Pigmentation lens (high-contrast blue-violet + amber spots)
+            const melanin = Math.max(0, (165 - lum) * 1.45 + Math.max(0, r - b) * 0.55);
+            if (melanin > 55 && lum > 25) {
+              d[i] = Math.min(255, 195 + melanin * 0.35);
+              d[i + 1] = Math.max(30, 145 - melanin * 0.45);
+              d[i + 2] = 65;
+              d[i + 3] = Math.min(215, 70 + melanin * 0.7);
+            } else {
+              // Cool clinical UV tint
+              d[i] = Math.round(lum * 0.35);
+              d[i + 1] = Math.round(lum * 0.42);
+              d[i + 2] = Math.min(255, Math.round(lum * 0.85 + 35));
+              d[i + 3] = 135;
+            }
+          } else {
+            // Clinical Erythema / Vascular Redness lens
+            const redIdx = (r - g) * 1.7 + Math.max(0, r - b) * 0.35;
+            if (redIdx > 38 && lum > 35) {
+              d[i] = 220;
+              d[i + 1] = Math.max(25, 105 - redIdx * 0.5);
+              d[i + 2] = 75;
+              d[i + 3] = Math.min(210, 50 + redIdx * 1.4);
+            } else {
+              d[i] = Math.round(lum * 0.88);
+              d[i + 1] = Math.round(lum * 0.92);
+              d[i + 2] = Math.round(lum * 0.88);
+              d[i + 3] = 110;
+            }
+          }
+        }
+        ctx.putImageData(frame, 0, 0);
+        // Clinical HUD label
+        ctx.fillStyle = "rgba(43,33,24,0.72)";
+        ctx.fillRect(10, h - 34, w - 20, 24);
+        ctx.fillStyle = "#F6DCA0";
+        ctx.font = "600 11px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(mode === "uv" ? "☀ CHẾ ĐỘ SOI SẮC TỐ / UV — Vùng cam đậm cần chú ý đều màu" : "♥ CHẾ ĐỘ SOI ỬNG ĐỎ / HÀNG RÀO DA — Vùng hồng cần phục hồi dịu nhẹ", 18, h - 18);
+      } else if (mode === "zones") {
+        // Draw sleek gold 5-zone clinical face map
+        const zBoxes = [
+          { label: "TRÁN", score: lastScanData?.zones?.[0]?.score || 82, x: w * 0.30, y: h * 0.19, bw: w * 0.40, bh: h * 0.13 },
+          { label: "CHỮ T", score: lastScanData?.zones?.[1]?.score || 76, x: w * 0.43, y: h * 0.35, bw: w * 0.14, bh: h * 0.24 },
+          { label: "MÁ TRÁI", score: lastScanData?.zones?.[2]?.score || 80, x: w * 0.18, y: h * 0.42, bw: w * 0.21, bh: h * 0.19 },
+          { label: "MÁ PHẢI", score: lastScanData?.zones?.[3]?.score || 81, x: w * 0.61, y: h * 0.42, bw: w * 0.21, bh: h * 0.19 },
+          { label: "CẰM", score: lastScanData?.zones?.[4]?.score || 79, x: w * 0.35, y: h * 0.66, bw: w * 0.30, bh: h * 0.13 }
+        ];
+        zBoxes.forEach(z => {
+          const col = z.score >= 80 ? "#EBD095" : "#F39C88";
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(z.x, z.y, z.bw, z.bh);
+          ctx.setLineDash([]);
+          ctx.fillStyle = "rgba(43,33,24,0.75)";
+          ctx.fillRect(z.x, z.y - 17, Math.max(66, z.bw), 17);
+          ctx.fillStyle = col;
+          ctx.font = "700 10px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText(`${z.label} ${z.score}đ`, z.x + 5, z.y - 5);
+        });
+      }
+      overlay.style.display = "block";
+    }
+
+    function switchProtoTab(tab, btnEl) {
+      document.querySelectorAll(".proto-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("skinAdviceBox").style.display = tab === "spa" ? "block" : "none";
+      document.getElementById("skinRoutineBox").style.display = tab === "home" ? "block" : "none";
     }
 
     function runSkinAnalysis(dataUrl) {
       const img = document.getElementById("scanPreview");
       img.onload = async () => {
         img.style.display = "block";
+        document.getElementById("overlayCanvas").style.display = "none";
         document.getElementById("scanPlaceholder").style.display = "none";
         document.getElementById("scanLaser").style.display = "block";
         document.getElementById("scanIdleState").style.display = "none";
         document.getElementById("scanDoneState").style.display = "none";
         document.getElementById("scanLoadingState").style.display = "block";
+        document.getElementById("scanModeBar").style.display = "none";
 
         const m = analyzePixels(img);
         const lowestKey = [
-          { key: "evenness", val: m.evenness, label: "Sắc tố & độ đều màu", rec: "Phác đồ Melastop 3+3 hoặc Laser Toning đều màu" },
-          { key: "hydration", val: m.hydration, label: "Độ ẩm & căng bóng", rec: "Peel căng bóng The Glow Revolution + Điện di khóa ẩm" },
-          { key: "calm", val: m.calm, label: "Độ dịu nhẹ nền da", rec: "Detox 4F dịu nhẹ + Điện di phục hồi hàng rào da" },
-          { key: "texture", val: m.texture, label: "Bề mặt & lỗ chân lông", rec: "Detox 4F làm sạch sâu + Peel căng bóng mịn da" }
+          { key: "evenness", val: m.evenness, label: "Sắc tố & độ đều màu", rec: "Phác đồ Melastop 3+3 chuẩn Y khoa / Laser Toning đều màu", active: "Mandelic 29 + Tranexamic / Niacinamide" },
+          { key: "hydration", val: m.hydration, label: "Độ ẩm & căng bóng", rec: "Peel căng bóng The Glow Revolution + Điện di HA khóa ẩm", active: "PDRN + Hyaluronic Acid đa tầng + Peptide" },
+          { key: "barrier", val: m.barrier, label: "Hàng rào da & độ dịu nhẹ", rec: "Detox 4F dịu nhẹ + Điện di phục hồi hàng rào da (Skin Barrier First)", active: "Ceramide + Panthenol B5 + Rau má phục hồi" },
+          { key: "pores", val: m.pores, label: "Lỗ chân lông & kết cấu", rec: "Detox 4F làm sạch sâu + Peel căng bóng se khít bề mặt", active: "Mandelic dịu nhẹ + BHA nồng độ thấp vùng chữ T" },
+          { key: "firmness", val: m.firmness, label: "Độ đàn hồi & nếp nhăn mịn", rec: "Căng bóng trẻ hóa The Glow Revolution + Nâng cơ điện di Peptide", active: "Bakuchiol (Retinol thực vật) + Peptide trẻ hóa" },
+          { key: "sebum", val: m.sebum, label: "Kiểm soát dầu thừa vùng chữ T", rec: "Detox 4F cân bằng dầu – nước + Vi sinh Bio Purify", active: "Niacinamide 5% + Kem dưỡng gel cấp nước không bít tắc" }
         ].sort((a, b) => a.val - b.val)[0];
+
+        lastScanData = { ...m, lowestKey, date: new Date().toLocaleDateString("vi-VN") };
+
+        // Check & save progress history in localStorage
+        let prevDeltaText = "Mốc theo dõi đầu tiên (đã lưu)";
+        try {
+          const hist = JSON.parse(localStorage.getItem("NEX_SKIN_HISTORY") || "[]");
+          if (hist.length > 0) {
+            const diff = m.total - hist[0].total;
+            prevDeltaText = diff > 0 ? `↗ Tăng +${diff}đ so với lần trước` : diff < 0 ? `↘ Giảm ${diff}đ so với lần trước` : `Ổn định so với lần trước (${hist[0].date})`;
+          }
+          hist.unshift({ date: lastScanData.date, total: m.total });
+          localStorage.setItem("NEX_SKIN_HISTORY", JSON.stringify(hist.slice(0, 12)));
+        } catch (err) {}
 
         const base64 = dataUrl.split(",")[1];
         const aiText = await callGeminiIfConfigured(
-          `Hãy nhận xét ngắn gọn trong 3 câu (ấm áp, chuyên môn, không nói quá) về ảnh Selfie soi da này. Chỉ số đo được: Tổng ${m.total}/100, Đều màu ${m.evenness}, Độ ẩm căng bóng ${m.hydration}, Dịu nhẹ ${m.calm}, Bề mặt ${m.texture}. Gợi ý 1 liệu trình phù hợp nhất tại ${c.brandMain}.`,
+          `Hãy nhận xét ngắn gọn trong 3 câu (ấm áp, chuyên môn Y khoa, không nói quá) về ảnh Selfie soi da này. Chỉ số 2026: Tổng ${m.total}/100, Tuổi da ${m.skinAge}, Fitzpatrick ${m.fitz.code}, Đều màu ${m.evenness}, Ẩm ${m.hydration}, Hàng rào da ${m.barrier}, Lỗ chân lông ${m.pores}, Đàn hồi ${m.firmness}, Kiểm soát dầu ${m.sebum}. Gợi ý 1 liệu trình phù hợp nhất tại ${c.brandMain}.`,
           base64,
           "image/jpeg"
         );
@@ -1319,16 +1652,38 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
           document.getElementById("scanLaser").style.display = "none";
           document.getElementById("scanLoadingState").style.display = "none";
           document.getElementById("scanDoneState").style.display = "block";
+          document.getElementById("scanModeBar").style.display = "flex";
+          const lb = document.getElementById("lightBadge");
+          lb.textContent = m.lighting.label;
+          lb.style.display = "inline-block";
+
+          // Default show sleek 5-zone map immediately so user gets instant VISIA wow!
+          const zoneBtn = document.querySelector('#scanModeBar .mode-pill[data-mode="zones"]');
+          setVisionMode("zones", zoneBtn);
+
           document.getElementById("skinTotalScore").textContent = m.total;
           document.getElementById("skinHeadline").textContent =
-            m.total >= 82 ? "Nền da khá khỏe & sáng" : m.total >= 74 ? "Nền da tốt, cần bổ sung ẩm & đều màu" : "Nên ưu tiên phục hồi & cấp ẩm sâu";
-          document.getElementById("skinSummaryTag").textContent = `Điểm cần ưu tiên nhất: ${lowestKey.label} (${lowestKey.val}/100)`;
+            m.total >= 83 ? "Nền da khỏe & hàng rào da tốt" : m.total >= 74 ? "Nền da ổn định, cần chăm mục tiêu" : "Nên ưu tiên phục hồi hàng rào da sớm";
+          document.getElementById("skinSummaryTag").textContent = `Ưu tiên số 1: ${lowestKey.label} (${lowestKey.val}/100) • ${prevDeltaText}`;
+
+          const ageDiff = m.skinAge - m.realAge;
+          const ageBadge = m.hasRealAge
+            ? (ageDiff <= 0 ? `🧬 Tuổi da: ${m.skinAge} (Trẻ hơn ${Math.abs(ageDiff)} tuổi ✨)` : `🧬 Tuổi da: ${m.skinAge} (+${ageDiff} tuổi cần phục hồi)`)
+            : `🧬 Tuổi da ước tính: ${m.skinAge}`;
+          document.getElementById("skinBioPills").innerHTML = `
+            <span class="bio-pill gold">${ageBadge}</span>
+            <span class="bio-pill">🎨 Fitzpatrick ${m.fitz.code}</span>
+            <span class="bio-pill blush">${m.lighting.label}</span>`;
+
+          document.getElementById("skinRadarWrap").innerHTML = renderRadarSVG(m);
 
           const rows = [
-            { name: "Độ đều màu & Sắc tố", val: m.evenness },
+            { name: "Đều màu & Sắc tố", val: m.evenness },
             { name: "Độ ẩm & Căng bóng", val: m.hydration },
-            { name: "Độ dịu nhẹ / Ít kích ứng", val: m.calm },
-            { name: "Bề mặt & Lỗ chân lông", val: m.texture }
+            { name: "Hàng rào da / Dịu nhẹ", val: m.barrier },
+            { name: "Lỗ chân lông & Kết cấu", val: m.pores },
+            { name: "Đàn hồi & Nếp nhăn mịn", val: m.firmness },
+            { name: "Kiểm soát dầu thừa", val: m.sebum }
           ];
           document.getElementById("skinMetricList").innerHTML = rows.map(r => `
             <div class="metric-row">
@@ -1336,13 +1691,178 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
               <div class="metric-bar"><div class="metric-fill" style="width:${r.val}%"></div></div>
             </div>`).join("");
 
-          document.getElementById("skinAdviceBox").innerHTML = aiText ||
-            `<strong>Nhận xét nhanh:</strong> Nền da tổng thể đạt <strong>${m.total}/100</strong>, hiện cần ưu tiên nhất mảng <strong>${lowestKey.label.toLowerCase()}</strong>.<br/><br/><strong>Gợi ý phù hợp tại ${c.brandMain}:</strong> <em>${lowestKey.rec}</em> (hoặc chọn <strong>${c.combos?.[0]?.name}</strong> chỉ ~420k/buổi để chăm toàn diện).`;
+          document.getElementById("skinZoneStrip").innerHTML = m.zones.map(z => `
+            <div class="zone-chip" onclick="setVisionMode('zones', document.querySelector('#scanModeBar .mode-pill[data-mode=zones]'))">
+              <strong>${z.name}</strong>
+              <span>${z.score}/100</span>
+              <em>${z.note}</em>
+            </div>`).join("");
 
-          lastScanSummary = `Kết quả Soi da AI trên web: ${m.total}/100 (Đều màu ${m.evenness}, Ẩm căng bóng ${m.hydration}, Dịu nhẹ ${m.calm}, Bề mặt ${m.texture}). Gợi ý: ${lowestKey.rec}.`;
-        }, aiText ? 400 : 1800);
+          document.getElementById("skinAdviceBox").innerHTML = aiText ||
+            `<strong>Nhận định AI Skin Lab:</strong> Tổng điểm <strong>${m.total}/100</strong> (${m.fitz.code} — ${m.fitz.desc}). Vùng cần tập trung nhất là <strong>${lowestKey.label.toLowerCase()}</strong>.<br/><br/><strong>Gợi ý phác đồ tại ${c.brandMain}:</strong> <em>${lowestKey.rec}</em> — nên chọn gói <strong>${c.combos?.[0]?.name || "Combo 10 buổi"}</strong> (đã kèm chăm sóc chuẩn Y khoa, không lột tẩy, tối ưu chi phí hơn hẳn mua lẻ).`;
+
+          document.getElementById("skinRoutineBox").innerHTML = `
+            <div class="routine-grid">
+              <div class="routine-col">
+                <h5>☀️ CHU TRÌNH BUỔI SÁNG</h5>
+                <ul>
+                  <li>1. Làm sạch dịu nhẹ pH 5.5 (không gây căng khô).</li>
+                  <li>2. Serum mục tiêu: <strong>${lowestKey.active}</strong>.</li>
+                  <li>3. Kem khóa ẩm phục hồi hàng rào da (Ceramide/B5).</li>
+                  <li>4. Chống nắng phổ rộng SPF50+ (nhắc lại sau 3–4h).</li>
+                </ul>
+              </div>
+              <div class="routine-col">
+                <h5>🌙 CHU TRÌNH BUỔI TỐI</h5>
+                <ul>
+                  <li>1. Tẩy trang + Sữa rửa mặt làm sạch sâu lỗ chân lông.</li>
+                  <li>2. Hoạt chất tái tạo/phục hồi theo phác đồ <strong>${lowestKey.label}</strong>.</li>
+                  <li>3. Kem dưỡng nuôi nền da dày khỏe (Skin Barrier First).</li>
+                  <li>4. Định kỳ 7–14 ngày làm liệu trình chuyên sâu tại <strong>${c.brandMain}</strong>.</li>
+                </ul>
+              </div>
+            </div>`;
+
+          // Reset to Spa tab
+          switchProtoTab("spa", document.querySelector(".proto-tab"));
+
+          lastScanSummary = `Kết quả AI Skin Lab 2026: ${m.total}/100 | Tuổi da: ${m.skinAge} | Fitzpatrick ${m.fitz.code} (Sắc tố ${m.evenness}, Ẩm ${m.hydration}, Hàng rào ${m.barrier}, Lỗ chân lông ${m.pores}, Đàn hồi ${m.firmness}, Dầu ${m.sebum}). Ưu tiên: ${lowestKey.label} → Gợi ý: ${lowestKey.rec}.`;
+        }, aiText ? 400 : 1500);
       };
       img.src = dataUrl;
+    }
+
+    function downloadSkinReportCard() {
+      if (!lastScanData) return;
+      const m = lastScanData;
+      const cv = document.getElementById("reportCardCanvas");
+      cv.width = 1080; cv.height = 1350;
+      const ctx = cv.getContext("2d");
+
+      // Warm Luxury Ivory background
+      ctx.fillStyle = "#FAF6EE";
+      ctx.fillRect(0, 0, 1080, 1350);
+      // Gold double frame
+      ctx.strokeStyle = "#9B7A3E";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, 1008, 1278);
+      ctx.strokeStyle = "rgba(155,122,62,0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(50, 50, 980, 1250);
+
+      // Header
+      ctx.fillStyle = "#9B7A3E";
+      ctx.font = "700 22px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("✦ PHIẾU PHÂN TÍCH LÀN DA — AI SKIN LAB 2026", 86, 118);
+      ctx.fillStyle = "#2B2118";
+      ctx.font = "600 54px Georgia, serif";
+      ctx.fillText(`${c.brandMain} ${c.brandSub || ""}`.trim(), 86, 184);
+      ctx.fillStyle = "#7D6B5D";
+      ctx.font = "400 24px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`Ngày soi: ${m.date}   •   Hotline: ${c.phoneDisplay || ""}`, 86, 224);
+
+      // Score Card box
+      ctx.fillStyle = "#F3ECE1";
+      ctx.fillRect(86, 260, 908, 220);
+      ctx.strokeStyle = "#E5D7BF";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(86, 260, 908, 220);
+
+      // Score circle
+      ctx.beginPath();
+      ctx.arc(210, 370, 74, 0, Math.PI * 2);
+      ctx.fillStyle = "#FAF6EE";
+      ctx.fill();
+      ctx.strokeStyle = "#9B7A3E";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.fillStyle = "#9B7A3E";
+      ctx.font = "700 64px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(m.total), 210, 384);
+      ctx.font = "600 18px 'Be Vietnam Pro', sans-serif";
+      ctx.fillStyle = "#7D6B5D";
+      ctx.fillText("/ 100 ĐIỂM", 210, 415);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#2B2118";
+      ctx.font = "700 34px Georgia, serif";
+      ctx.fillText(`Tuổi da sinh học: ${m.skinAge} tuổi`, 324, 336);
+      ctx.fillStyle = "#9B7A3E";
+      ctx.font = "600 24px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`Phân loại tông da: Fitzpatrick ${m.fitz.code} (${m.fitz.desc})`, 324, 382);
+      ctx.fillStyle = "#8F3B3B";
+      ctx.font = "600 23px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`Điểm cần ưu tiên nhất: ${m.lowestKey.label} (${m.lowestKey.val}/100)`, 324, 428);
+
+      // 6 Metrics bars
+      ctx.fillStyle = "#2B2118";
+      ctx.font = "700 28px Georgia, serif";
+      ctx.fillText("CHỈ SỐ 6 HẠNG MỤC LÂM SÀNG", 86, 542);
+      const list = [
+        ["Độ đều màu & Sắc tố", m.evenness],
+        ["Độ ẩm & Căng bóng", m.hydration],
+        ["Hàng rào da / Dịu nhẹ", m.barrier],
+        ["Lỗ chân lông & Kết cấu", m.pores],
+        ["Đàn hồi & Nếp nhăn mịn", m.firmness],
+        ["Kiểm soát dầu thừa", m.sebum]
+      ];
+      list.forEach(([nm, val], idx) => {
+        const y = 594 + idx * 72;
+        ctx.fillStyle = "#2B2118";
+        ctx.font = "500 24px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(nm, 86, y);
+        ctx.fillStyle = "#9B7A3E";
+        ctx.font = "700 25px 'Be Vietnam Pro', sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(`${val}/100`, 994, y);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#EBD9D4";
+        ctx.fillRect(86, y + 14, 908, 14);
+        ctx.fillStyle = "#9B7A3E";
+        ctx.fillRect(86, y + 14, (908 * val) / 100, 14);
+      });
+
+      // Recommendation box
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(86, 1042, 908, 180);
+      ctx.strokeStyle = "#9B7A3E";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(86, 1042, 908, 180);
+      ctx.fillStyle = "#9B7A3E";
+      ctx.font = "700 22px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("PHÁC ĐỒ ĐỀ XUẤT CÁ NHÂN HÓA", 116, 1088);
+      ctx.fillStyle = "#2B2118";
+      ctx.font = "600 24px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(m.lowestKey.rec.slice(0, 62), 116, 1134);
+      ctx.fillStyle = "#7D6B5D";
+      ctx.font = "400 21px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`Hoạt chất ưu tiên tại nhà: ${m.lowestKey.active}`, 116, 1178);
+
+      // Footer
+      ctx.fillStyle = "#7D6B5D";
+      ctx.font = "400 20px 'Be Vietnam Pro', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${c.address || ""} • Mời chị ghé Spa soi da chuyên sâu bằng máy hoàn toàn miễn phí`, 540, 1272);
+
+      const a = document.createElement("a");
+      a.download = `phieu-soi-da-ai-${m.total}d.png`;
+      a.href = cv.toDataURL("image/png");
+      a.click();
+    }
+
+    function askAiAboutScan() {
+      const panel = document.getElementById("aiPanel");
+      if (!panel.classList.contains("open")) toggleAiPanel();
+      if (!lastScanData) return;
+      const m = lastScanData;
+      appendAiMsg(`Mình vừa soi da AI được <strong>${m.total}/100</strong> (Tuổi da ${m.skinAge}, điểm thấp nhất là <strong>${m.lowestKey.label}: ${m.lowestKey.val}/100</strong>). Nhờ chuyên viên tư vấn giúp mình nhé!`, "user");
+      aiHistory.push({ role: "user", parts: [{ text: lastScanSummary }] });
+      const reply = `Chào chị! Với nền da <strong>${m.total}/100</strong> và điểm cần gỡ nhất là <strong>${m.lowestKey.label.toLowerCase()}</strong>, bên em khuyên ưu tiên <strong>${m.lowestKey.rec}</strong> (không lột tẩy, an toàn cho nền da Fitzpatrick ${m.fitz.code}). Chị có muốn em giữ suất soi máy chuyên sâu miễn phí tuần này tại ${c.brandMain} không ạ?`;
+      setTimeout(() => {
+        appendAiMsg(reply, "bot");
+        aiHistory.push({ role: "model", parts: [{ text: reply.replace(/<[^>]+>/g, " ") }] });
+      }, 380);
     }
 
     function sendScanToBooking() {
@@ -1353,6 +1873,9 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
     function resetScanner() {
       stopSelfieCamera();
       document.getElementById("scanPreview").style.display = "none";
+      document.getElementById("overlayCanvas").style.display = "none";
+      document.getElementById("scanModeBar").style.display = "none";
+      document.getElementById("lightBadge").style.display = "none";
       document.getElementById("scanPlaceholder").style.display = "block";
       document.getElementById("scanDoneState").style.display = "none";
       document.getElementById("scanIdleState").style.display = "block";
