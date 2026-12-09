@@ -12,7 +12,17 @@ window.DEFAULT_SPA_CONFIG = {
   hotlineDisplay: "0358 385 745",
   zaloUrl: "https://zalo.me/0358385745",
   requirePhoneToUnlock: true,
-  leadWebhookUrl: "https://formsubmit.co/ajax/kimngan01051965@gmail.com",
+  leadWebhookUrl: "",
+  googleFormLead: {
+    actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdy3GskDypeVJbWLANthuwikpnWDfbZKBbXXMIjrcTy8VmN4Q/formResponse",
+    fields: {
+      name: "entry.840238227",
+      phone: "entry.762862593",
+      spa: "entry.2012476469",
+      service: "entry.474311359",
+      note: "entry.461436779"
+    }
+  },
   openHours: "09:00 – 20:00, tất cả các ngày trong tuần",
   footerNote: "Website vận hành bởi hệ sinh thái công nghệ NEX TECH • Tích hợp Trợ lý AI chăm khách 24/7.",
 

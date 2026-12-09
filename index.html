@@ -772,7 +772,7 @@
                   <input id="gateName" type="text" required placeholder="Tên của chị (VD: Nguyễn Minh Anh)" />
                   <input id="gatePhone" type="tel" required placeholder="Số Zalo của chị (VD: 0912 345 678)" />
                 </div>
-                <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">🔓 Mở Khóa &amp; Gửi Kết Quả Sang Zalo</button>
+                <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">🔓 Mở Khóa Kết Quả &amp; Phác Đồ Miễn Phí</button>
                 <div style="font-size:11.5px; color:var(--taupe); margin-top:8px;">✓ Bảo mật 100% — Không spam, chỉ gửi thêm phác đồ nếu chị cần tư vấn.</div>
               </form>
 
@@ -1850,28 +1850,40 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
     }
 
     function sendLeadToOwner(payload, subjectTag) {
-      const hook = (c.leadWebhookUrl || "https://formsubmit.co/ajax/kimngan01051965@gmail.com").trim();
-      if (!hook) return;
-      if (/formsubmit\.co/i.test(hook)) {
-        fetch(hook, {
+      // 1. Đẩy THẲNG về Google Form -> Google Sheet + Email thông báo của Google (100% ổn định, keepalive chống ngắt khi đổi app)
+      const gf = c.googleFormLead || {
+        actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdy3GskDypeVJbWLANthuwikpnWDfbZKBbXXMIjrcTy8VmN4Q/formResponse",
+        fields: {
+          name: "entry.840238227",
+          phone: "entry.762862593",
+          spa: "entry.2012476469",
+          service: "entry.474311359",
+          note: "entry.461436779"
+        }
+      };
+      if (gf && gf.actionUrl && gf.fields) {
+        const params = new URLSearchParams();
+        params.append(gf.fields.name, payload.name || "");
+        params.append(gf.fields.phone, payload.phone || "");
+        params.append(gf.fields.spa, payload.spa || "");
+        params.append(gf.fields.service, `[${subjectTag}] ${payload.srv || ""}`);
+        params.append(gf.fields.note, `${payload.dt ? "Ngày: " + payload.dt + " | " : ""}${payload.note || ""}`);
+        fetch(gf.actionUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: `[${subjectTag}] ${payload.name} (${payload.phone}) — ${payload.spa}`,
-            _template: "table",
-            _captcha: "false",
-            "Khách hàng": payload.name,
-            "SĐT Zalo khách": payload.phone,
-            "Cơ sở Spa": payload.spa,
-            "Nguồn / Dịch vụ": payload.srv,
-            "Thời gian": payload.time,
-            "Chi tiết kết quả soi da & Ghi chú": payload.note
-          })
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: params.toString()
         }).catch(() => {});
-      } else {
+      }
+
+      // 2. Nếu Chủ Spa cấu hình thêm Webhook riêng trong Admin thì bắn song song
+      const hook = (c.leadWebhookUrl || "").trim();
+      if (hook) {
         fetch(hook, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         }).catch(() => {});
@@ -1898,7 +1910,7 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
       if (fP) fP.value = phone;
       if (fNote && lastScanSummary) fNote.value = lastScanSummary;
 
-      // Lưu vào Sổ khách của Admin & gửi TỰ ĐỘNG về Gmail / Webhook của Chủ Spa
+      // Lưu vào Sổ khách của Admin & đẩy TỰ ĐỘNG về Google Sheet ngay lập tức
       const payload = {
         time: new Date().toLocaleString("vi-VN"),
         spa: c.brandMain,
@@ -1916,8 +1928,10 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
 
       sendLeadToOwner(payload, `SOI DA AI ${lastScanData?.total || ""}/100`);
 
-      // Tự động sao chép phiếu soi da & chuyển thẳng sang Zalo Chủ Spa ngay 1 chạm!
-      pushScanToZalo();
+      // Báo xác nhận rõ ràng ngay trên trang để khách xem 6 chỉ số mượt mà (không tự giật sang Zalo trống)
+      const note = document.getElementById("zaloPushedNote");
+      note.innerHTML = `✓ <strong>Đã mở khóa &amp; gửi hồ sơ soi da của chị về chuyên gia ${c.brandMain}!</strong> Chị có thể xem 6 chỉ số ở trên, bấm <strong>Tải Phiếu Kết Quả</strong> hoặc bấm nút xanh để nhắn Zalo ngay (tin nhắn sẽ tự copy sẵn để chị chỉ cần bấm <strong>Dán</strong>).`;
+      note.style.display = "block";
     }
 
     function pushScanToZalo() {
@@ -2148,13 +2162,10 @@ Nhờ chuyên gia bên Spa đọc kỹ kết quả & tư vấn phác đồ phù 
       sendLeadToOwner(leadObj, "ĐẶT LỊCH SPA");
 
       const zaloLink = c.zaloUrl || "https://zalo.me/0358385745";
-      document.getElementById("composedText").textContent = msg;
+      document.getElementById("composedText").textContent = `✓ Đã gửi thông tin đặt lịch thành công về ${c.brandMain}! Chuyên viên sẽ liên hệ Zalo cho chị trong ít phút.\n\n(Tin nhắn bên dưới cũng đã được tự động sao chép — nếu chị muốn nhắn Zalo ngay, chỉ cần bấm nút Mở Zalo rồi bấm DÁN):\n\n` + msg;
       document.getElementById("openZaloNow").href = zaloLink;
       document.getElementById("composedBox").style.display = "block";
-
-      // Tự sao chép tin nhắn & mở thẳng sang Zalo ngay khi khách bấm gửi!
       navigator.clipboard?.writeText(msg).catch(() => {});
-      window.open(zaloLink, "_blank", "noopener");
     }
 
     function copyComposed() {
