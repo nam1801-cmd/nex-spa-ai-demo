@@ -11,6 +11,8 @@ window.DEFAULT_SPA_CONFIG = {
   mapsUrl: "https://maps.google.com/?q=107A+Bui+Thi+Xuan+Hai+Ba+Trung+Ha+Noi",
   hotlineDisplay: "0878 100 555",
   zaloUrl: "https://zalo.me/0878100555",
+  requirePhoneToUnlock: true,
+  leadWebhookUrl: "",
   openHours: "09:00 – 20:00, tất cả các ngày trong tuần",
   footerNote: "Website vận hành bởi hệ sinh thái công nghệ NEX TECH • Tích hợp Trợ lý AI chăm khách 24/7.",
 

@@ -163,6 +163,16 @@
               <input id="openHours" />
             </div>
           </div>
+          <div class="field" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600; color:var(--espresso);">
+              <input id="requirePhoneToUnlock" type="checkbox" style="width:auto;" />
+              Khóa nhẹ kết quả soi da — Yêu cầu khách nhập Tên + SĐT Zalo trước khi xem 6 chỉ số &amp; Phác đồ (khuyên bật để thu Data)
+            </label>
+          </div>
+          <div class="field">
+            <label>Link tự động đổ Data ngầm (Google Sheet / n8n / Bot báo Zalo — bỏ trống nếu chỉ dùng nút đẩy thẳng sang Zalo Chủ Spa)</label>
+            <input id="leadWebhookUrl" placeholder="Tùy chọn: https://script.google.com/macros/s/..." />
+          </div>
         </div>
 
         <div class="panel">
@@ -255,6 +265,25 @@
         </div>
 
         <div class="panel">
+          <h2 class="serif">📱 Mã QR &amp; Bài Đăng Kéo Khách Facebook Cá Nhân</h2>
+          <p style="font-size:12.8px; color:var(--taupe); margin-bottom:12px;">
+            Dành cho Chủ Spa hay đăng trên <strong>Facebook cá nhân / Zalo</strong>: tải ảnh QR dán Ảnh Bìa Facebook &amp; in để bàn lễ tân, hoặc copy bài đăng chuẩn né bóp tương tác!
+          </p>
+          <div class="field">
+            <label>Link Web Soi Da AI của Spa</label>
+            <input id="qrWebUrl" placeholder="https://..." oninput="refreshQrPreview()" />
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:14px; background:var(--ivory); padding:12px; border-radius:12px; border:1px solid var(--border);">
+            <img id="qrPreviewImg" alt="Mã QR Soi Da AI" style="width:110px; height:110px; border-radius:8px; border:1px solid var(--border); background:#fff; padding:4px;" />
+            <div style="flex:1; min-width:170px; display:grid; gap:8px;">
+              <button type="button" class="btn btn-gold" onclick="downloadQrPoster()" style="font-size:12.5px; padding:9px 14px; justify-content:center;">📥 Tải Ảnh QR Dán Bìa FB / Để Quầy</button>
+              <button type="button" class="btn btn-dark" onclick="copyFacebookPersonalPost()" style="font-size:12.5px; padding:9px 14px; justify-content:center;">📋 Copy Bài Đăng Facebook Cá Nhân</button>
+            </div>
+          </div>
+          <canvas id="qrPosterCanvas" style="display:none;"></canvas>
+        </div>
+
+        <div class="panel">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border);">
             <h2 class="serif" style="border:none; margin:0; padding:0;">📋 Sổ Khách Đặt Lịch Từ Web</h2>
             <button class="btn btn-outline" onclick="clearLeads()" style="padding:5px 10px; font-size:11.5px;">Xóa mẫu</button>
@@ -321,6 +350,8 @@
       document.getElementById("zaloUrl").value = cfg.zaloUrl || "";
       document.getElementById("locationShort").value = cfg.locationShort || "";
       document.getElementById("openHours").value = cfg.openHours || "";
+      document.getElementById("requirePhoneToUnlock").checked = cfg.requirePhoneToUnlock !== false;
+      document.getElementById("leadWebhookUrl").value = cfg.leadWebhookUrl || "";
       document.getElementById("c1Name").value = cfg.combos?.[0]?.name || "";
       document.getElementById("c1Price").value = cfg.combos?.[0]?.price || "";
       document.getElementById("c1Old").value = cfg.combos?.[0]?.oldPrice || "";
@@ -381,6 +412,8 @@
       cur.zaloUrl = document.getElementById("zaloUrl").value.trim();
       cur.locationShort = document.getElementById("locationShort").value.trim();
       cur.openHours = document.getElementById("openHours").value.trim();
+      cur.requirePhoneToUnlock = document.getElementById("requirePhoneToUnlock").checked;
+      cur.leadWebhookUrl = document.getElementById("leadWebhookUrl").value.trim();
       cur.mapsUrl = "https://maps.google.com/?q=" + encodeURIComponent(cur.locationShort);
       if (cur.combos?.[0]) {
         cur.combos[0].name = document.getElementById("c1Name").value.trim();
@@ -467,8 +500,109 @@
       showToast("Đã xóa danh sách đặt lịch mẫu.");
     }
 
+    function getDefaultWebUrl() {
+      const base = location.origin + location.pathname.replace(/admin\.html.*$/i, "");
+      return base.startsWith("http") ? base : "https://nam1801-cmd.github.io/nex-spa-ai-demo/";
+    }
+
+    function refreshQrPreview() {
+      const url = (document.getElementById("qrWebUrl").value || getDefaultWebUrl()).trim();
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(url)}`;
+      document.getElementById("qrPreviewImg").src = qrSrc;
+    }
+
+    function downloadQrPoster() {
+      const updated = collectForm();
+      const url = (document.getElementById("qrWebUrl").value || getDefaultWebUrl()).trim();
+      const qrImg = new Image();
+      qrImg.crossOrigin = "anonymous";
+      qrImg.onload = () => {
+        const cv = document.getElementById("qrPosterCanvas");
+        cv.width = 800; cv.height = 1040;
+        const ctx = cv.getContext("2d");
+        ctx.fillStyle = "#FAF6EE";
+        ctx.fillRect(0, 0, 800, 1040);
+        ctx.strokeStyle = "#9B7A3E";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(28, 28, 744, 984);
+        ctx.strokeStyle = "rgba(155,122,62,0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(42, 42, 716, 956);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#9B7A3E";
+        ctx.font = "700 20px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("✦ AI SKIN LAB 2026 • MIỄN PHÍ 100%", 400, 108);
+
+        ctx.fillStyle = "#2B2118";
+        ctx.font = "700 50px Georgia, serif";
+        ctx.fillText(updated.brandMain || "SPA & CLINIC", 400, 174);
+        ctx.fillStyle = "#7D6B5D";
+        ctx.font = "600 20px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(updated.brandSub || "CHĂM SÓC DA CHUẨN Y KHOA", 400, 212);
+
+        ctx.fillStyle = "#2B2118";
+        ctx.font = "700 28px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("QUÉT MÃ QR — SOI DA AI 3 GIÂY", 400, 276);
+        ctx.fillStyle = "#7D6B5D";
+        ctx.font = "400 20px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Biết ngay 6 chỉ số da, Tuổi da sinh học & Bản đồ UV", 400, 310);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(190, 350, 420, 420);
+        ctx.strokeStyle = "#9B7A3E";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(190, 350, 420, 420);
+        ctx.drawImage(qrImg, 206, 366, 388, 388);
+
+        ctx.fillStyle = "#2B2118";
+        ctx.font = "600 22px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText(`Hotline / Zalo: ${updated.hotlineDisplay || ""}`, 400, 845);
+        ctx.fillStyle = "#7D6B5D";
+        ctx.font = "400 18px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText((updated.locationShort || "").slice(0, 62), 400, 886);
+        ctx.fillStyle = "#9B7A3E";
+        ctx.font = "600 17px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Mở Camera điện thoại hoặc Zalo để quét trực tiếp", 400, 948);
+
+        const a = document.createElement("a");
+        a.download = `qr-soi-da-ai-${(updated.brandMain || "spa").toLowerCase().replace(/\s+/g, "-")}.png`;
+        a.href = cv.toDataURL("image/png");
+        a.click();
+        showToast("📥 Đã tải ảnh QR chuẩn 5 sao — dán Bìa Facebook hoặc in để bàn Spa luôn nhé!");
+      };
+      qrImg.onerror = () => showToast("Không tải được ảnh QR lúc này, chị kiểm tra kết nối mạng nhé.");
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=${encodeURIComponent(url)}`;
+    }
+
+    function copyFacebookPersonalPost() {
+      const updated = collectForm();
+      const url = (document.getElementById("qrWebUrl").value || getDefaultWebUrl()).trim();
+      const text =
+`[BÀI ĐĂNG FACEBOOK CÁ NHÂN — KHÔNG DÁN LINK VÀO BÀI ĐỂ NÉ BÓP TƯƠNG TÁC]
+
+Chị em nào hay thức khuya, da sạm nám hoặc tò mò muốn biết TUỔI DA THẬT của mình đang bao nhiêu không? 🌿✨
+
+${updated.brandMain} vừa cập nhật công nghệ AI Skin Lab 2026 — chị em chỉ cần chụp nhanh 1 tấm Selfie trên điện thoại trong 3 giây là biết ngay:
+✅ Tổng điểm làn da & Tuổi da sinh học
+✅ Bản đồ soi vùng Sắc tố UV & Ửng đỏ nhạy cảm
+✅ Gợi ý chu trình chăm da Sáng – Tối & phác đồ phù hợp nhất!
+
+🎁 Miễn phí 100% cho tất cả chị em!
+👉 Em để link tự soi ở BÌNH LUẬN ĐẦU TIÊN bên dưới (hoặc comment chữ "SOI DA" em gửi riêng nha!)
+
+---
+[BÌNH LUẬN ĐẦU TIÊN — COPY DÁN NGAY SAU KHI ĐĂNG BÀI]:
+Link tự soi da AI miễn phí nhà ${updated.brandMain} đây nhé chị em ơi 👇
+${url}`;
+      navigator.clipboard?.writeText(text);
+      showToast("📋 Đã copy mẫu bài đăng Facebook cá nhân + Bình luận đầu tiên!");
+    }
+
     fillForm(cur);
     renderLeads();
+    document.getElementById("qrWebUrl").value = getDefaultWebUrl();
+    refreshQrPreview();
   </script>
 </body>
 </html>
