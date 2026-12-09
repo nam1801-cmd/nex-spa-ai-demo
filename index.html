@@ -1837,6 +1837,35 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
       img.src = dataUrl;
     }
 
+    function sendLeadToOwner(payload, subjectTag) {
+      const hook = (c.leadWebhookUrl || "https://formsubmit.co/ajax/kimngan01051965@gmail.com").trim();
+      if (!hook) return;
+      if (/formsubmit\.co/i.test(hook)) {
+        fetch(hook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `[${subjectTag}] ${payload.name} (${payload.phone}) — ${payload.spa}`,
+            _template: "table",
+            _captcha: "false",
+            "Khách hàng": payload.name,
+            "SĐT Zalo khách": payload.phone,
+            "Cơ sở Spa": payload.spa,
+            "Nguồn / Dịch vụ": payload.srv,
+            "Thời gian": payload.time,
+            "Chi tiết kết quả soi da & Ghi chú": payload.note
+          })
+        }).catch(() => {});
+      } else {
+        fetch(hook, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+    }
+
     function unlockScanResult(e) {
       e.preventDefault();
       const name = document.getElementById("gateName").value.trim();
@@ -1857,7 +1886,7 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
       if (fP) fP.value = phone;
       if (fNote && lastScanSummary) fNote.value = lastScanSummary;
 
-      // Lưu vào Sổ khách của Admin & bắn ngầm về Webhook (Google Sheet / Zalo Bot) nếu có cấu hình
+      // Lưu vào Sổ khách của Admin & gửi TỰ ĐỘNG về Gmail / Webhook của Chủ Spa
       const payload = {
         time: new Date().toLocaleString("vi-VN"),
         spa: c.brandMain,
@@ -1873,15 +1902,7 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
         localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
       } catch (err) {}
 
-      const hook = (c.leadWebhookUrl || "").trim();
-      if (hook) {
-        fetch(hook, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      }
+      sendLeadToOwner(payload, `SOI DA AI ${lastScanData?.total || ""}/100`);
 
       // Tự động sao chép phiếu soi da & chuyển thẳng sang Zalo Chủ Spa ngay 1 chạm!
       pushScanToZalo();
@@ -2105,17 +2126,14 @@ Nhờ chuyên gia bên Spa đọc kỹ kết quả & tư vấn phác đồ phù 
 - Ngày dự kiến: ${dt}
 - Ghi chú: ${note}`;
 
-      // Lưu lead vào localStorage & bắn Webhook nếu có
+      // Lưu lead vào localStorage & gửi TỰ ĐỘNG về Gmail / Webhook của Chủ Spa
       const leadObj = { time: new Date().toLocaleString("vi-VN"), spa: c.brandMain, name, phone, srv, dt, note };
       try {
         const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
         leads.unshift(leadObj);
         localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
       } catch (err) {}
-      const hook = (c.leadWebhookUrl || "").trim();
-      if (hook) {
-        fetch(hook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(leadObj) }).catch(() => {});
-      }
+      sendLeadToOwner(leadObj, "ĐẶT LỊCH SPA");
 
       const zaloLink = c.zaloUrl || "https://zalo.me/0358385745";
       document.getElementById("composedText").textContent = msg;
