@@ -1380,31 +1380,62 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
       document.getElementById("btnStartCam").style.display = "inline-flex";
     }
 
-    function isInAppBrowser() {
-      const ua = navigator.userAgent || "";
-      return /FBAN|FBAV|FB_IAB|Messenger|Zalo|Instagram|Bytedance|TikTok/i.test(ua);
+    function isMobileDevice() {
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+    }
+
+    function showCamHint(msg) {
+      const ph = document.getElementById("scanPlaceholder");
+      ph.style.display = "block";
+      ph.innerHTML = `<div class="oval-guide">📷</div><p style="line-height:1.55;">${msg}</p>`;
     }
 
     async function startSelfieCamera() {
-      // Trên trình duyệt nhúng của Facebook cá nhân / Messenger / Zalo, mở thẳng Camera Selfie gốc của máy cho mượt 100% không bị chặn quyền
-      if (isInAppBrowser() || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        document.getElementById("selfieCamInput").click();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (isMobileDevice()) {
+          document.getElementById("selfieCamInput").click();
+        } else {
+          showCamHint("Trình duyệt này chưa hỗ trợ mở Camera trực tiếp.<br/>Chị mở link trên <strong>điện thoại (Safari / Chrome)</strong> hoặc bấm <strong>Tải ảnh Selfie có sẵn</strong> bên dưới nhé!");
+        }
         return;
       }
+
+      // Luôn ưu tiên bật khung Camera Selfie trực tiếp ngay trên trang (kể cả trong app Facebook / Zalo)
+      let stream = null;
       try {
-        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 } }, audio: false });
-        const v = document.getElementById("scanVideo");
-        v.srcObject = camStream;
-        v.style.display = "block";
-        document.getElementById("scanPlaceholder").style.display = "none";
-        document.getElementById("scanPreview").style.display = "none";
-        document.getElementById("faceOval").style.display = "flex";
-        document.getElementById("btnStartCam").style.display = "none";
-        document.getElementById("btnSnap").style.display = "inline-flex";
-      } catch (err) {
-        // Fallback mượt sang Camera chụp ảnh gốc / thư viện ảnh, không hiện hộp cảnh báo gây khó chịu
-        document.getElementById("selfieCamInput").click();
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "user" }, width: { ideal: 720 }, height: { ideal: 960 } },
+          audio: false
+        });
+      } catch (e1) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        } catch (err) {
+          if (isMobileDevice()) {
+            // Nếu app Facebook/Zalo trên dòng máy cũ chặn live video, mở thẳng Camera chụp ảnh gốc của điện thoại
+            document.getElementById("selfieCamInput").click();
+          } else if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
+            showCamHint("Trình duyệt đang <strong>chặn quyền Camera</strong>.<br/>Hãy bấm biểu tượng ổ khóa 🔒 trên thanh địa chỉ → Cho phép Camera rồi bấm lại, hoặc dùng nút <strong>Tải ảnh Selfie</strong>!");
+          } else {
+            showCamHint("Thiết bị này chưa tìm thấy Webcam.<br/>Mở link trên <strong>điện thoại</strong> để bật Camera Selfie trực tiếp, hoặc bấm <strong>Tải ảnh Selfie có sẵn</strong> nhé!");
+          }
+          return;
+        }
       }
+
+      camStream = stream;
+      const v = document.getElementById("scanVideo");
+      v.srcObject = camStream;
+      v.setAttribute("playsinline", "true");
+      v.muted = true;
+      try { await v.play(); } catch (e) {}
+      v.style.display = "block";
+      document.getElementById("scanPlaceholder").style.display = "none";
+      document.getElementById("scanPreview").style.display = "none";
+      document.getElementById("overlayCanvas").style.display = "none";
+      document.getElementById("faceOval").style.display = "flex";
+      document.getElementById("btnStartCam").style.display = "none";
+      document.getElementById("btnSnap").style.display = "inline-flex";
     }
 
     function captureSelfieFrame() {
