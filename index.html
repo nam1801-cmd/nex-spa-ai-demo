@@ -765,7 +765,7 @@
                   <input id="gateName" type="text" required placeholder="Tên của chị (VD: Nguyễn Minh Anh)" />
                   <input id="gatePhone" type="tel" required placeholder="Số Zalo của chị (VD: 0912 345 678)" />
                 </div>
-                <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">🔓 Mở Khóa Kết Quả &amp; Phác Đồ Miễn Phí</button>
+                <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">🔓 Mở Khóa &amp; Gửi Kết Quả Sang Zalo</button>
                 <div style="font-size:11.5px; color:var(--taupe); margin-top:8px;">✓ Bảo mật 100% — Không spam, chỉ gửi thêm phác đồ nếu chị cần tư vấn.</div>
               </form>
 
@@ -1882,6 +1882,9 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
           body: JSON.stringify(payload)
         }).catch(() => {});
       }
+
+      // Tự động sao chép phiếu soi da & chuyển thẳng sang Zalo Chủ Spa ngay 1 chạm!
+      pushScanToZalo();
     }
 
     function pushScanToZalo() {
@@ -1932,7 +1935,7 @@ Nhờ chuyên gia bên Spa đọc kỹ kết quả & tư vấn phác đồ phù 
       ctx.fillText(`${c.brandMain} ${c.brandSub || ""}`.trim(), 86, 184);
       ctx.fillStyle = "#7D6B5D";
       ctx.font = "400 24px 'Be Vietnam Pro', sans-serif";
-      ctx.fillText(`Ngày soi: ${m.date}   •   Hotline: ${c.phoneDisplay || ""}`, 86, 224);
+      ctx.fillText(`Ngày soi: ${m.date}   •   Hotline: ${c.hotlineDisplay || ""}`, 86, 224);
 
       // Score Card box
       ctx.fillStyle = "#F3ECE1";
@@ -2102,16 +2105,26 @@ Nhờ chuyên gia bên Spa đọc kỹ kết quả & tư vấn phác đồ phù 
 - Ngày dự kiến: ${dt}
 - Ghi chú: ${note}`;
 
-      // Lưu lead vào localStorage để trang Admin hiển thị ngay
+      // Lưu lead vào localStorage & bắn Webhook nếu có
+      const leadObj = { time: new Date().toLocaleString("vi-VN"), spa: c.brandMain, name, phone, srv, dt, note };
       try {
         const leads = JSON.parse(localStorage.getItem("NEX_SPA_LEADS") || "[]");
-        leads.unshift({ time: new Date().toLocaleString("vi-VN"), spa: c.brandMain, name, phone, srv, dt, note });
+        leads.unshift(leadObj);
         localStorage.setItem("NEX_SPA_LEADS", JSON.stringify(leads.slice(0, 50)));
       } catch (err) {}
+      const hook = (c.leadWebhookUrl || "").trim();
+      if (hook) {
+        fetch(hook, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(leadObj) }).catch(() => {});
+      }
 
+      const zaloLink = c.zaloUrl || "https://zalo.me/0358385745";
       document.getElementById("composedText").textContent = msg;
-      document.getElementById("openZaloNow").href = c.zaloUrl;
+      document.getElementById("openZaloNow").href = zaloLink;
       document.getElementById("composedBox").style.display = "block";
+
+      // Tự sao chép tin nhắn & mở thẳng sang Zalo ngay khi khách bấm gửi!
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      window.open(zaloLink, "_blank", "noopener");
     }
 
     function copyComposed() {
