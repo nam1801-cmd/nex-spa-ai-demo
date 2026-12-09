@@ -698,7 +698,7 @@
               <div class="oval-guide">✦</div>
               <p>Đặt khuôn mặt ngay ngắn, đủ sáng tự nhiên.<br/>100% riêng tư — ảnh xử lý trực tiếp ngay trên máy của bạn.</p>
             </div>
-            <video id="scanVideo" autoplay playsinline muted></video>
+            <video id="scanVideo" autoplay playsinline webkit-playsinline muted></video>
             <img id="scanPreview" alt="Ảnh Selfie soi da" />
             <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
             <div class="face-overlay-oval" id="faceOval"><span></span></div>
@@ -1398,16 +1398,18 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
     }
 
     async function startSelfieCamera() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (isMobileDevice()) {
-          document.getElementById("selfieCamInput").click();
-        } else {
-          showCamHint("Trình duyệt này chưa hỗ trợ mở Camera trực tiếp.<br/>Chị mở link trên <strong>điện thoại (Safari / Chrome)</strong> hoặc bấm <strong>Tải ảnh Selfie có sẵn</strong> bên dưới nhé!");
-        }
+      // Trên ĐIỆN THOẠI (iPhone / Android / Zalo / Facebook): mở thẳng Camera chụp ảnh gốc của máy (có nút chụp tròn quen thuộc, KHÔNG bao giờ bị bung trình phát video toàn màn hình!)
+      if (isMobileDevice()) {
+        document.getElementById("selfieCamInput").click();
         return;
       }
 
-      // Luôn ưu tiên bật khung Camera Selfie trực tiếp ngay trên trang (kể cả trong app Facebook / Zalo)
+      // Trên MÁY TÍNH (PC / Laptop): bật khung Webcam trực tiếp ngay trong ô soi da
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showCamHint("Trình duyệt máy tính này chưa hỗ trợ Webcam trực tiếp.<br/>Chị bấm <strong>🖼 Chọn Ảnh Có Sẵn</strong> hoặc mở link trên điện thoại để chụp Selfie nhé!");
+        return;
+      }
+
       let stream = null;
       try {
         stream = await navigator.mediaDevices.getUserMedia({
@@ -1418,13 +1420,10 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
         try {
           stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
         } catch (err) {
-          if (isMobileDevice()) {
-            // Nếu app Facebook/Zalo trên dòng máy cũ chặn live video, mở thẳng Camera chụp ảnh gốc của điện thoại
-            document.getElementById("selfieCamInput").click();
-          } else if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
-            showCamHint("Trình duyệt đang <strong>chặn quyền Camera</strong>.<br/>Hãy bấm biểu tượng ổ khóa 🔒 trên thanh địa chỉ → Cho phép Camera rồi bấm lại, hoặc dùng nút <strong>Tải ảnh Selfie</strong>!");
+          if (err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError")) {
+            showCamHint("Trình duyệt đang <strong>chặn quyền Camera</strong>.<br/>Bấm biểu tượng ổ khóa 🔒 trên thanh địa chỉ → Cho phép Camera rồi bấm lại, hoặc dùng nút <strong>🖼 Chọn Ảnh Có Sẵn</strong>!");
           } else {
-            showCamHint("Thiết bị này chưa tìm thấy Webcam.<br/>Mở link trên <strong>điện thoại</strong> để bật Camera Selfie trực tiếp, hoặc bấm <strong>Tải ảnh Selfie có sẵn</strong> nhé!");
+            showCamHint("Máy tính này chưa gắn Webcam.<br/>Mở link trên <strong>điện thoại</strong> để chụp Selfie trực tiếp, hoặc bấm <strong>🖼 Chọn Ảnh Có Sẵn</strong> nhé!");
           }
           return;
         }
@@ -1434,6 +1433,7 @@ QUY TẮC BẮT BUỘC: ${tr.toneRule || "Mỗi lần chỉ nhắn 1–2 câu c�
       const v = document.getElementById("scanVideo");
       v.srcObject = camStream;
       v.setAttribute("playsinline", "true");
+      v.setAttribute("webkit-playsinline", "true");
       v.muted = true;
       try { await v.play(); } catch (e) {}
       v.style.display = "block";
